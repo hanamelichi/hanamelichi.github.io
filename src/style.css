@@ -65,6 +65,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .type-sub, .type-video { --event-color: #8ad9a1; --event-bg: #70cc8a1b; }
 .type-chat, .type-radio { --event-color: #86d7d2; --event-bg: #70c9c71b; }
 .type-sing, .type-special { --event-color: #ebc485; --event-bg: #e3bf7f1b; }
+.type-prayer { --event-color: #f2a8d0; --event-bg: #e99dc51c; }
 .type-rest, .type-tbd { --event-color: #a8b2a5; --event-bg: transparent; opacity: .73; }
 .cancelled .event-title { text-decoration: line-through; opacity: .6; }
 footer { text-align: center; padding: 12px 0 0; color: var(--muted); font-size: 12px; }
