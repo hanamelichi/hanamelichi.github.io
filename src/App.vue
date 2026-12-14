@@ -193,9 +193,9 @@ const dynamicLink = computed(() => {
                 <span v-if="column === 0" class="week-number">{{ week.number }}</span>
                 <span class="day-number" :class="{ 'today-number': day.key === todayKey }">{{ day.day === 1 ? `${day.month}月1日` : day.day }}</span>
               </div>
-              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="title(event)" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
-                <span class="event-dot" aria-hidden="true"></span>
-                <span class="event-title">{{ title(event) }}</span>
+              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="label(event) + (event.title && event.title !== label(event) ? ' · ' + event.title : '')" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
+                <span class="event-kind">{{ label(event) }}</span>
+                <span class="event-title">{{ event.title && event.title !== label(event) ? event.title : "" }}</span>
                 <span v-if="event.type !== 'rest'" class="event-time">{{ formatTime(event) }}</span>
               </button>
             </div>

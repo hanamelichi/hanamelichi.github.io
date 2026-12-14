@@ -53,9 +53,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .outside-month .day-number { color: #a1ad9b61; }
 .today-number { background: #eef5e9; color: #202b24; border-radius: 50%; font-weight: 650; padding: 0 2px; }
 .current-day { background: rgba(226,243,220,.025); }
-.event-chip { --event-color: #c4d0c3; --event-bg: #c4d0c314; display: flex; width: 100%; align-items: center; gap: 6px; text-align: left; border: 0; border-radius: 4px; padding: 3px 6px; margin-bottom: 3px; font-size: 12px; line-height: 16px; color: var(--event-color); background: var(--event-bg); min-width: 0; }
+.event-chip { --event-color: #c4d0c3; --event-bg: #c4d0c314; display: flex; width: 100%; align-items: center; gap: 4px; text-align: left; border: 0; border-radius: 4px; padding: 3px 6px; margin-bottom: 3px; font-size: 12px; line-height: 16px; color: var(--event-color); background: var(--event-bg); min-width: 0; }
 .event-chip:hover { filter: brightness(1.25); }
-.event-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: currentColor; }
+.event-kind { flex: 0 0 auto; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 8px; padding: 0 5px; font-size: 10px; line-height: 15px; font-weight: 600; color: var(--event-color); background: color-mix(in srgb, var(--event-color) 24%, #18221c); }
 .event-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .event-time { flex-shrink: 0; opacity: .78; font-size: 12px; white-space: nowrap; }
 .type-game { --event-color: #94bdeb; --event-bg: #83b2ef1b; }
