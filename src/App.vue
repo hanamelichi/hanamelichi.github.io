@@ -253,7 +253,7 @@ const dynamicLink = computed(() => {
 .event-popover.type-chat, .event-popover.type-radio { --event-color: #86d7d2; }
 .event-popover.type-sing, .event-popover.type-special { --event-color: #ebc485; }
 .event-popover.type-prayer { --event-color: #f2a8d0; }
-.event-popover.type-noodles { --event-color: #f5da79; }
+.event-popover.type-noodles { --event-color: #f59ac4; }
 .event-popover.type-rest, .event-popover.type-tbd { --event-color: #a8b2a5; }
 .popover-content { padding: 11px 12px 13px; }
 .popover-label { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 11px; line-height: 15px; font-weight: 600; color: #18241e; background: var(--event-color); }
