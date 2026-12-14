@@ -25,6 +25,11 @@ export const events: WeekItem[] = [
         "date": "2026-12-14 20:00+08:00",
         "type": "prayer",
         "title": "萌萌安心祷告"
+      },
+      {
+        "date": "2026-12-15 20:00+08:00",
+        "type": "game",
+        "title": "【酒鬼女神的酒诡】初见"
       }
     ],
     "bilibili_url": "1281690242008481793"
