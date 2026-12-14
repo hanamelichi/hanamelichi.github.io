@@ -151,10 +151,10 @@ const dynamicLink = computed(() => {
 </script>
 
 <template>
-  <main class="schedule-page" @keydown.esc="settingsOpen = false">
+  <main class="schedule-page winter-schedule" @keydown.esc="settingsOpen = false">
     <header class="page-header">
-      <h1>Schedule</h1>
-      <p>活动/直播日程</p>
+      <h1>schedule</h1>
+      <p class="winter-sr-only">活动/直播日程</p>
     </header>
 
     <section class="calendar-panel" aria-label="直播月历">
@@ -184,7 +184,8 @@ const dynamicLink = computed(() => {
         </div>
       </div>
       <div v-if="query" class="search-note">搜索筛选应用于全部月份，切换月份可查看对应结果。</div>
-      <div class="calendar-scroll">
+      <p class="winter-scroll-hint">左右滑动查看完整月历</p>
+      <div class="calendar-scroll" role="region" aria-label="日程月历，可横向滚动" tabindex="0">
         <div class="calendar-grid" :style="{ '--week-count': weeks.length }">
           <div class="week-header" v-for="day in weekdays" :key="day">{{ day }}</div>
           <template v-for="week in weeks" :key="week.days[0]?.key">
@@ -206,7 +207,7 @@ const dynamicLink = computed(() => {
     <footer>非官方日程展示 · 日程参考：<a href="https://laplace.live/schedule" target="_blank" rel="noopener noreferrer">Laplace</a></footer>
 
     <Teleport to="body">
-      <section v-if="selected" ref="detailPanel" class="event-popover" :class="'type-' + selected.type" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
+      <section v-if="selected" ref="detailPanel" class="event-popover winter-popover" :class="'type-' + selected.type" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
         <div class="popover-content">
           <span class="popover-label">{{ label(selected) }}</span>
           <h2>{{ title(selected) }}</h2>
