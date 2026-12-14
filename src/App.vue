@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { events, type EventItem } from './data/events'
 import { eventTypeMap } from './data/maps'
 
@@ -13,6 +13,79 @@ const showRest = ref(true)
 const use24h = ref(false)
 const settingsOpen = ref(false)
 const selected = ref<EventItem | null>(null)
+const detailPanel = ref<HTMLElement | null>(null)
+const detailPosition = ref({ left: '0px', top: '0px', visibility: 'hidden' as 'hidden' | 'visible' })
+let activeAnchor: HTMLElement | null = null
+
+function closeDetail(restoreFocus = false) {
+  const anchor = activeAnchor
+  selected.value = null
+  activeAnchor = null
+  if (restoreFocus && anchor?.isConnected) anchor.focus({ preventScroll: true })
+}
+function positionDetail() {
+  const panel = detailPanel.value
+  if (!activeAnchor || !panel) return
+  if (!activeAnchor.isConnected) { closeDetail(); return }
+  const rect = activeAnchor.getBoundingClientRect()
+  const margin = 8, gap = 5
+  const vw = document.documentElement.clientWidth
+  const vh = document.documentElement.clientHeight
+  const width = panel.offsetWidth, height = panel.offsetHeight
+  const left = Math.max(margin, Math.min(rect.left, vw - width - margin))
+  let top = rect.bottom + gap
+  if (top + height > vh - margin && rect.top - gap - height >= margin) top = rect.top - gap - height
+  top = Math.max(margin, Math.min(top, vh - height - margin))
+  detailPosition.value = { left: left + 'px', top: top + 'px', visibility: 'visible' }
+}
+async function openDetail(event: EventItem, click: MouseEvent) {
+  const anchor = click.currentTarget as HTMLElement
+  if (selected.value && activeAnchor === anchor) { closeDetail(); return }
+  activeAnchor = anchor
+  detailPosition.value = { left: '0px', top: '0px', visibility: 'hidden' }
+  selected.value = event
+  settingsOpen.value = false
+  await nextTick()
+  positionDetail()
+  await nextTick()
+  detailPanel.value?.focus({ preventScroll: true })
+}
+function outsideDetail(event: PointerEvent) {
+  const target = event.target
+  if (selected.value && target instanceof Node &&
+      !detailPanel.value?.contains(target) && !activeAnchor?.contains(target)) closeDetail()
+}
+function escapeDetail(event: KeyboardEvent) {
+  if (event.key === 'Escape' && selected.value) closeDetail(true)
+}
+function onDetailScroll(event: Event) {
+  if (selected.value && !(event.target instanceof Node && detailPanel.value?.contains(event.target))) closeDetail()
+}
+function onDetailResize() { if (selected.value) positionDetail() }
+onMounted(() => {
+  document.addEventListener('pointerdown', outsideDetail)
+  document.addEventListener('keydown', escapeDetail)
+  window.addEventListener('scroll', onDetailScroll, true)
+  window.addEventListener('resize', onDetailResize)
+})
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', outsideDetail)
+  document.removeEventListener('keydown', escapeDetail)
+  window.removeEventListener('scroll', onDetailScroll, true)
+  window.removeEventListener('resize', onDetailResize)
+})
+function detailDate(event: EventItem) {
+  const date = new Date(event.date.slice(0, 10) + 'T00:00:00Z')
+  if (Number.isNaN(date.getTime())) return event.date
+  return new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC'
+  }).format(date)
+}
+function detailTime(event: EventItem) {
+  const offset = event.date.match(/([+-])(\d{2}):(\d{2})$/)
+  const tz = offset ? 'GMT' + offset[1] + Number(offset[2]) + (offset[3] === '00' ? '' : ':' + offset[3]) : 'GMT+8'
+  return tz + ' ' + event.date.slice(11, 16)
+}
 const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 const allEvents = events.flatMap(week => week.events)
 const weekLinks = new Map(events.flatMap(week => week.events.map(event => [event.date, week.bilibili_url] as const)))
@@ -34,9 +107,10 @@ const byDay = computed(() => {
 })
 const monthTitle = computed(() => `${month.value.getUTCFullYear()}年${month.value.getUTCMonth() + 1}月`)
 function shiftMonth(n: number) {
+  closeDetail()
   month.value = new Date(Date.UTC(month.value.getUTCFullYear(), month.value.getUTCMonth() + n, 1))
 }
-function goToday() { month.value = new Date(Date.UTC(todayYear!, todayMonth! - 1, 1)) }
+function goToday() { closeDetail(); month.value = new Date(Date.UTC(todayYear!, todayMonth! - 1, 1)) }
 function isoWeek(date: Date) {
   const d = new Date(date)
   d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))
@@ -77,7 +151,7 @@ const dynamicLink = computed(() => {
 </script>
 
 <template>
-  <main class="schedule-page" @keydown.esc="selected = null; settingsOpen = false">
+  <main class="schedule-page" @keydown.esc="settingsOpen = false">
     <header class="page-header">
       <h1>Schedule</h1>
       <p>活动/直播日程</p>
@@ -119,7 +193,7 @@ const dynamicLink = computed(() => {
                 <span v-if="column === 0" class="week-number">{{ week.number }}</span>
                 <span class="day-number" :class="{ 'today-number': day.key === todayKey }">{{ day.day === 1 ? `${day.month}月1日` : day.day }}</span>
               </div>
-              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="title(event)" @click="selected = event">
+              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="title(event)" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
                 <span class="event-dot" aria-hidden="true"></span>
                 <span class="event-title">{{ title(event) }}</span>
                 <span v-if="event.type !== 'rest'" class="event-time">{{ formatTime(event) }}</span>
@@ -131,18 +205,61 @@ const dynamicLink = computed(() => {
     </section>
     <footer>非官方日程展示 · 日程参考：<a href="https://laplace.live/schedule" target="_blank" rel="noopener noreferrer">Laplace</a></footer>
 
-    <div v-if="selected" class="modal-backdrop" @click.self="selected = null">
-      <section class="event-dialog" role="dialog" aria-modal="true" aria-label="日程详情">
-        <button class="dialog-close icon-button" aria-label="关闭详情" @click="selected = null">×</button>
-        <p class="detail-label">{{ label(selected) }}</p>
-        <h2>{{ title(selected) }}</h2>
-        <p>{{ selected.date }}</p>
-        <p v-if="selected.cancelled">已取消 · {{ selected.reason || '未注明原因' }}</p>
-        <div class="detail-links">
-          <a v-if="safeLink(selected.rec)" :href="safeLink(selected.rec)" target="_blank" rel="noopener noreferrer">观看录播</a>
-          <a v-if="dynamicLink" :href="dynamicLink" target="_blank" rel="noopener noreferrer">查看周表动态</a>
+    <Teleport to="body">
+      <section v-if="selected" ref="detailPanel" class="event-popover" :class="'type-' + selected.type" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
+        <div class="popover-content">
+          <span class="popover-label">{{ label(selected) }}</span>
+          <h2>{{ title(selected) }}</h2>
+          <div class="popover-date">{{ detailDate(selected) }}</div>
+          <div v-if="selected.type !== 'rest'" class="popover-date">{{ detailTime(selected) }}</div>
+          <p v-if="selected.cancelled" class="popover-cancelled">已取消 · {{ selected.reason || '未注明原因' }}</p>
+        </div>
+        <div v-if="safeLink(selected.rec) || dynamicLink" class="popover-links">
+          <a v-if="safeLink(selected.rec)" :href="safeLink(selected.rec)" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>观看录播
+          </a>
+          <a v-if="dynamicLink" :href="dynamicLink" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M7 11h10m-10 4h5"/></svg>哔哩哔哩动态
+          </a>
         </div>
       </section>
-    </div>
+    </Teleport>
   </main>
 </template>
+
+<style scoped>
+.event-popover {
+  --event-color: #c4d0c3;
+  position: fixed;
+  z-index: 20;
+  width: min(290px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  border: 1px solid rgba(202, 220, 200, .16);
+  border-radius: 7px;
+  background: rgba(18, 25, 19, .96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 20px #0005;
+  color: #cbd4c7;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+.event-popover:focus { outline: none; }
+.event-popover.type-game { --event-color: #94bdeb; }
+.event-popover.type-watch { --event-color: #cfadee; }
+.event-popover.type-collab, .event-popover.type-video-collab { --event-color: #eeb082; }
+.event-popover.type-fitness { --event-color: #ed9b9b; }
+.event-popover.type-sub, .event-popover.type-video { --event-color: #8ad9a1; }
+.event-popover.type-chat, .event-popover.type-radio { --event-color: #86d7d2; }
+.event-popover.type-sing, .event-popover.type-special { --event-color: #ebc485; }
+.event-popover.type-rest, .event-popover.type-tbd { --event-color: #a8b2a5; }
+.popover-content { padding: 11px 12px 13px; }
+.popover-label { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 11px; line-height: 15px; font-weight: 600; color: #18241e; background: var(--event-color); }
+.popover-content h2 { margin: 5px 0; font-size: 19px; line-height: 1.3; font-weight: 750; }
+.popover-date { font-size: 14px; line-height: 1.45; color: #929e90; }
+.popover-cancelled { font-size: 13px; margin: 8px 0 0; color: #ed9b9b; }
+.popover-links { border-top: 1px solid rgba(202,220,200,.10); padding: 3px 0; }
+.popover-links a { display: flex; gap: 7px; align-items: center; padding: 7px 11px; color: #c2cbbf; font-size: 13px; text-decoration: none; }
+.popover-links a:hover { background: rgba(215,235,211,.07); color: #edf5ea; }
+.popover-links svg { width: 15px; height: 15px; flex: 0 0 15px; }
+</style>
