@@ -59,9 +59,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-20 20:00+08:00",
         "type": "game",
-        "title": "瓦の水友回",
-        "cancelled": true,
-        "reason": "公祭日"
+        "title": "瓦の水友回"
       }
     ]
   },
@@ -109,6 +107,13 @@ export const events: WeekItem[] = [
         "type": "game",
         "title": "萌萌安心雀魂",
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=13"
+      },
+      {
+        "date": "2026-12-13 20:00+08:00",
+        "type": "game",
+        "title": "瓦の水友回",
+        "cancelled": true,
+        "reason": "公祭日"
       }
     ]
   },
