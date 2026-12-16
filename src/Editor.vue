@@ -1,22 +1,32 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { events } from './data/events'
 import { eventTypeMap } from './data/maps'
 
 type Item = { date: string; type: string; title: string; rec?: string; cancelled?: boolean; reason?: string; [key: string]: unknown }
 type Week = { year: number; week: number; bilibili_url?: string; events: Item[]; [key: string]: unknown }
-const storageKey = 'hanamelichi-editor-v1'
+const storageKey = 'hanamelichi-editor-v2'
+const legacyStorageKey = 'hanamelichi-editor-v1'
+const API = 'https://api.hanamelichi.top'
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 const published = () => clone(events) as unknown as Week[]
 const notice = ref('')
 const error = ref('')
 const weeks = ref<Week[]>(published())
+const onlineBase = ref<string | null>(null)
 try {
   const saved = localStorage.getItem(storageKey)
-  if (saved) weeks.value = validate(JSON.parse(saved))
-} catch { notice.value = '无法读取本机草稿，已载入网站数据。' }
-watch(weeks, value => {
-  try { localStorage.setItem(storageKey, JSON.stringify(value)) }
+  if (saved) {
+    const draft = JSON.parse(saved)
+    weeks.value = validate(draft.weeks)
+    if (typeof draft.sha === 'string' && /^[a-f0-9]{40}$/.test(draft.sha)) onlineBase.value = draft.sha
+  } else {
+    const legacy = localStorage.getItem(legacyStorageKey)
+    if (legacy) weeks.value = validate(JSON.parse(legacy))
+  }
+} catch { notice.value = '无法读取本机草稿，已载入网站数据。'; onlineBase.value = null }
+watch([weeks, onlineBase], () => {
+  try { localStorage.setItem(storageKey, JSON.stringify({ weeks: weeks.value, sha: onlineBase.value })) }
   catch { error.value = '浏览器无法保存草稿，请及时导出。' }
 }, { deep: true })
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
@@ -37,6 +47,66 @@ const records = computed(() => weeks.value.flatMap((w, wi) => w.events.map((e, e
   .filter(({e}) => (!filterMonth.value || e.date.startsWith(filterMonth.value)) && (e.title + ' ' + e.date + ' ' + category(e.type)).toLowerCase().includes(query.value.trim().toLowerCase()))
   .sort((a,b) => b.e.date.localeCompare(a.e.date)))
 const count = computed(() => weeks.value.reduce((n,w) => n+w.events.length,0))
+const account = ref('')
+const username = ref('')
+const password = ref('')
+const onlineBusy = ref(false)
+const onlineError = ref('')
+const onlineNotice = ref('')
+async function api(path: string, method = 'GET', data?: unknown): Promise<any> {
+  const res = await fetch(API + path, { method, credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(20000), ...(data === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }) })
+  const result = await res.json().catch(() => ({}))
+  if (res.status === 401) account.value = ''
+  if (!res.ok) throw new Error(typeof result.error === 'string' ? result.error : 'API 请求失败（' + res.status + '）')
+  return result
+}
+async function onlineAction(run: () => Promise<void>) {
+  if (onlineBusy.value) return
+  onlineBusy.value = true; onlineError.value = ''; onlineNotice.value = ''
+  try { await run() }
+  catch(e) { onlineError.value = e instanceof Error ? e.message : '网络或服务异常，请重试。' }
+  finally { onlineBusy.value = false }
+}
+onMounted(async () => {
+  if (onlineBusy.value) return
+  onlineBusy.value = true
+  try { const result = await api('/api/auth/me'); account.value = typeof result.username === 'string' ? result.username : '' }
+  catch { /* Local editor remains available even when the API is offline. */ }
+  finally { onlineBusy.value = false }
+})
+function login() {
+  if (!username.value.trim() || !password.value) return
+  return onlineAction(async () => {
+    try {
+      const result = await api('/api/auth/login', 'POST', { username: username.value.trim(), password: password.value })
+      if (typeof result.username !== 'string') throw Error('登录服务未正确配置。')
+      account.value = result.username
+      onlineNotice.value = onlineBase.value ? '已登录，可继续之前的草稿。' : '已登录，请先读取线上日程。'
+    } finally { password.value = '' }
+  })
+}
+function logout() { return onlineAction(async () => { await api('/api/auth/logout','POST',{}); account.value = ''; password.value = ''; onlineNotice.value = '已退出登录，本机草稿仍然保留。' }) }
+function loadOnline() {
+  if (!account.value || onlineBusy.value) return
+  if (!window.confirm('读取线上日程会替换当前本机草稿。如有未发布修改，请先导出备份。是否继续？')) return
+  return onlineAction(async () => {
+    const result = await api('/api/events')
+    if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('无法读取线上版本号。')
+    const latest = validate(result.events)
+    weeks.value = clone(latest); onlineBase.value = result.sha; reset()
+    onlineNotice.value = '已读取最新线上日程，可以开始编辑。'
+  })
+}
+function publishOnline() {
+  if (!account.value || !onlineBase.value || onlineBusy.value) return
+  if (!window.confirm('确认发布当前草稿中的全部 '+count.value+' 条日程？发布后将触发网站自动部署。')) return
+  return onlineAction(async () => {
+    const result = await api('/api/events','PUT',{events:clone(weeks.value),sha:onlineBase.value})
+    if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('未取得新版本号，请先备份草稿，再核对线上日程。')
+    onlineBase.value = result.sha
+    onlineNotice.value = result.unchanged ? '线上数据与草稿一致，无需重新部署。' : '已提交日程，网站将自动构建部署。'
+  })
+}
 function category(type: string) { return (eventTypeMap as Record<string,string>)[type] || type }
 function weekOf(date: string) {
   const d = new Date(date + 'T00:00:00Z')
@@ -107,7 +177,7 @@ function remove(wi: number, ei: number) {
 }
 function restore() {
   if (!window.confirm('放弃本机草稿，重新载入当前网站数据？')) return
-  weeks.value = published(); reset(); notice.value = '已重新载入网站数据。'
+  weeks.value = published(); onlineBase.value = null; reset(); notice.value = '已重新载入网站数据。'
 }
 function source() {
   return 'import type { eventTypeMap } from "./maps"\n\nexport type EventType = keyof typeof eventTypeMap\nexport interface EventItem {\n  date: string\n  type: EventType\n  title: string\n  rec?: string\n  cancelled?: boolean\n  reason?: string\n  fans_rec?: boolean\n  rawg?: string\n  steam?: number\n  bangumi?: number\n  [key: string]: unknown\n}\nexport interface WeekItem { year: number; week: number; bilibili_url?: string; events: EventItem[]; [key: string]: unknown }\n\nexport const events: WeekItem[] = ' + JSON.stringify(weeks.value,null,2) + '\n'
@@ -171,7 +241,13 @@ async function importFile(ev: Event) {
 <template>
   <main class="editor">
     <header class="editor-header"><div><a href="/schedule/">← 返回日程</a><h1>Schedule Editor</h1><p>日程管理 · 本机草稿</p></div><a class="button" href="https://github.com/hanamelichi/hanamelichi.github.io/upload/main/src/data" target="_blank" rel="noopener">上传至 GitHub ↗</a></header>
-    <p class="hint">修改仅保存在当前浏览器。完成后下载 events.tsx，上传覆盖仓库 src/data/events.tsx 并提交，网站会自动构建更新。请只上传你有权发布的数据。</p>
+    <section class="panel online-panel"><h2>在线日程管理</h2>
+      <p class="hint">管理员登录后可直接发布日程，无需 GitHub 账号。本机编辑与导出功能不受登录影响。</p>
+      <form v-if="!account" @submit.prevent="login"><div class="fields"><label>账号<input v-model="username" autocomplete="username" required :disabled="onlineBusy"></label><label>密码<input v-model="password" type="password" autocomplete="current-password" required :disabled="onlineBusy"></label></div><div class="actions"><button class="primary" type="submit" :disabled="onlineBusy">登录</button></div></form>
+      <template v-else><p>已登录：{{account}} · {{onlineBase ? '草稿已关联线上版本' : '请先读取线上日程'}}</p><div class="actions"><button @click="loadOnline" :disabled="onlineBusy">读取最新日程</button><button class="primary" @click="publishOnline" :disabled="onlineBusy || !onlineBase">发布日程</button><button @click="logout" :disabled="onlineBusy">退出登录</button></div></template>
+      <p v-if="onlineBusy" class="small" role="status">正在请求服务…</p><p v-if="onlineNotice" class="notice" role="status">{{onlineNotice}}</p><p v-if="onlineError" class="error" role="alert">{{onlineError}}</p>
+    </section>
+    <fieldset class="local-editor" :disabled="onlineBusy"><p class="hint">修改先保存在本机草稿；登录后可点击「发布日程」，也可以下载 events.tsx 手动上传 GitHub。读取线上数据前请备份未发布修改。请只上传你有权发布的数据。</p>
     <div class="actions"><label class="button">导入 TSX / JSON<input type="file" accept=".tsx,.ts,.json" hidden @change="importFile"></label><button @click="download('tsx')">下载 events.tsx</button><button @click="download('json')">导出 JSON</button><button @click="copySource">复制源码</button><button @click="restore">恢复网站数据</button></div>
     <p v-if="notice" class="notice" role="status">{{notice}}</p><p v-if="error" class="error" role="alert">{{error}}</p>
     <section id="editor-form" class="panel"><h2>{{editing ? '修改日程' : '新增日程'}}</h2>
@@ -196,8 +272,10 @@ async function importFile(ev: Event) {
         <tr v-if="!records.length"><td colspan="4">没有符合条件的日程。</td></tr>
       </tbody></table></div>
     </section>
+    </fieldset>
   </main>
 </template>
 <style scoped>
+.local-editor{border:0;padding:0;margin:0;min-width:0}.online-panel button:disabled,.local-editor:disabled button{opacity:.55;cursor:not-allowed}.online-panel .actions{margin-top:16px}
 .editor{max-width:1080px;margin:auto;padding:28px 20px 60px;color:#d3d9ce}.editor-header,.list-head,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.editor-header{justify-content:space-between}.editor-header h1{margin:10px 0 0;font-size:34px}.editor-header p,.small,.hint{color:#a2afa0;font-size:13px}.hint{line-height:1.7}.panel{border:1px solid #a6b5a133;border-radius:10px;background:#26332a;padding:20px;margin:18px 0}.panel h2{font-size:19px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.editor label:not(.button){display:grid;gap:6px;font-size:13px;color:#bbc8b8}.editor input:not([type=checkbox]),.editor select{min-width:0;width:100%;padding:10px;border:1px solid #697c6b;border-radius:6px;background:#19251d;color:#e1eadf}.editor button,.button{border:1px solid #627461;border-radius:6px;background:#324337;color:#dce8d9;padding:9px 12px;text-decoration:none;font-size:13px;cursor:pointer}.editor button:hover,.button:hover{background:#435748}.editor .primary{background:#90c6a1;color:#13281a;font-weight:700}.editor .danger{color:#f4a9a9}.editor .check{display:flex!important;align-items:center;margin:14px 0}.editor form .actions{margin-top:16px}.list-head h2{margin:0;margin-right:auto}.list-head input:not([type=checkbox]){width:auto;max-width:100%}.table-wrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{padding:10px;text-align:left;border-bottom:1px solid #a6b5a124}td:last-child{white-space:nowrap}th{color:#a2afa0;font-weight:500}.notice{color:#a6dfb3}.error{color:#ffb3b3}.editor-header a{color:#c7d8c3}@media(max-width:650px){.fields{grid-template-columns:1fr}.editor{padding:16px 10px}.panel{padding:14px}}
 </style>
