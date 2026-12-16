@@ -78,8 +78,8 @@ function save() {
   let w = draft.find(w => w.year === target.year && w.week === target.week)
   if (!w) { w = { ...target, events: [] }; draft.push(w) }
   if (w.events.some(e => e.date === item.date)) { error.value = '这个时间已经存在一条日程，请修改时间。'; return }
+  // The dynamic ID belongs to the week; an empty field must not erase an existing ID.
   if (f.dynamic.trim()) w.bilibili_url = f.dynamic.trim()
-  else if (!old || (draft[old.week]?.year === target.year && draft[old.week]?.week === target.week)) delete w.bilibili_url
   w.events.push(item)
   w.events.sort((a,b)=>a.date.localeCompare(b.date))
   weeks.value = draft.filter(w=>w.events.length).sort((a,b)=>b.year-a.year || b.week-a.week)
@@ -166,10 +166,10 @@ async function importFile(ev: Event) {
           <label>时间<input v-model="form.time" type="time" required></label>
           <label>直播类型<select v-model="form.type"><option v-for="t in categories" :key="t" :value="t">{{category(t)}}</option></select></label>
           <label>标题<input v-model="form.title" placeholder="请输入日程标题"></label>
-          <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="只填写数字"></label>
+          <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="只填写数字，留空保留当周已有 ID"></label>
           <label>录播链接（选填）<input v-model="form.rec" type="url" placeholder="https://..."></label>
         </div>
-        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。动态 ID 属于整周。</p>
+        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。动态 ID 属于整周；留空时保留当周已有 ID，填写新 ID 时更新整周。</p>
         <label class="check"><input v-model="form.cancelled" type="checkbox"> 已取消</label>
         <label v-if="form.cancelled">取消原因<input v-model="form.reason"></label>
         <div class="actions"><button class="primary" type="submit">{{editing ? '保存修改' : '新增日程'}}</button><button type="button" @click="reset">清空 / 取消编辑</button></div>
