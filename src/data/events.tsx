@@ -61,7 +61,8 @@ export const events: WeekItem[] = [
         "type": "game",
         "title": "瓦の水友回"
       }
-    ]
+    ],
+    "bilibili_url": "1281690242008481793"
   },
   {
     "year": 2026,
@@ -115,7 +116,8 @@ export const events: WeekItem[] = [
         "cancelled": true,
         "reason": "公祭日"
       }
-    ]
+    ],
+    "bilibili_url": "1279095811135766533"
   },
   {
     "year": 2026,
@@ -179,6 +181,7 @@ export const events: WeekItem[] = [
         "title": "萌萌的安心杂谈",
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=7"
       }
-    ]
+    ],
+    "bilibili_url": "1276525165846462467"
   }
 ]
