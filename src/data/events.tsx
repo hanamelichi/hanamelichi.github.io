@@ -33,11 +33,6 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=16"
       },
       {
-        "date": "2026-12-16 01:00+08:00",
-        "type": "game",
-        "title": "test"
-      },
-      {
         "date": "2026-12-16 20:00+08:00",
         "type": "special",
         "title": "航海粉丝日！"
