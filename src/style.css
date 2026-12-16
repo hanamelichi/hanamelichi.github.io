@@ -64,7 +64,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .type-fitness { --event-color: #ed9b9b; --event-bg: #df84851b; }
 .type-sub { --event-color: #8ad9a1; --event-bg: #70cc8a1b; }
 .type-chat { --event-color: #86d7d2; --event-bg: #70c9c71b; }
-.type-sing, .type-special { --event-color: #ebc485; --event-bg: #e3bf7f1b; }
+.type-special { --event-color: #ebc485; --event-bg: #e3bf7f1b; }
 .type-prayer { --event-color: #f2a8d0; --event-bg: #e99dc51c; }
 .type-prayer .event-kind { background: #96335f; color: #fff0f8; }
 .type-noodles { --event-color: #f59ac4; --event-bg: #f59ac41c; }

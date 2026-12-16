@@ -251,7 +251,7 @@ const dynamicLink = computed(() => {
 .event-popover.type-fitness { --event-color: #ed9b9b; }
 .event-popover.type-sub { --event-color: #8ad9a1; }
 .event-popover.type-chat { --event-color: #86d7d2; }
-.event-popover.type-sing, .event-popover.type-special { --event-color: #ebc485; }
+.event-popover.type-special { --event-color: #ebc485; }
 .event-popover.type-prayer { --event-color: #f2a8d0; }
 .event-popover.type-noodles { --event-color: #f59ac4; }
 .event-popover.type-bed { --event-color: #a4b4e8; }

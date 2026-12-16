@@ -171,7 +171,6 @@
 .winter-schedule .event-chip.type-fitness { --event-color: #8a343c; --event-bg: #f9e0e3; --badge-bg: #943e49; --badge-fg: #fff0f1; }
 .winter-schedule .event-chip.type-sub { --event-color: #245f43; --event-bg: #dcefe3; --badge-bg: #2d684a; --badge-fg: #e9fff1; }
 .winter-schedule .event-chip.type-chat { --event-color: #225e62; --event-bg: #dceff0; --badge-bg: #306469; --badge-fg: #e5fafa; }
-.winter-schedule .event-chip.type-sing,
 .winter-schedule .event-chip.type-special { --event-color: #75531e; --event-bg: #f6ebd3; --badge-bg: #785822; --badge-fg: #fff4d9; }
 .winter-schedule .event-chip.type-prayer { --event-color: #88264f; --event-bg: #f5e0eb; --badge-bg: #96335f; --badge-fg: #fff0f8; }
 .winter-schedule .event-chip.type-noodles { --event-color: #80284f; --event-bg: #f7dce8; --badge-bg: #663047; --badge-fg: #f59ac4; }
