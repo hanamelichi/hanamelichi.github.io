@@ -35,7 +35,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-16 20:00+08:00",
         "type": "special",
-        "title": "航海粉丝日！"
+        "title": "亲密度upup"
       },
       {
         "date": "2026-12-17 20:00+08:00",
