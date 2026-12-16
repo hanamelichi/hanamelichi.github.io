@@ -204,7 +204,6 @@ const dynamicLink = computed(() => {
         </div>
       </div>
     </section>
-    <footer>非官方日程展示 · 日程参考：<a href="https://laplace.live/schedule" target="_blank" rel="noopener noreferrer">Laplace</a></footer>
 
     <Teleport to="body">
       <section v-if="selected" ref="detailPanel" class="event-popover winter-popover" :class="'type-' + selected.type" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
