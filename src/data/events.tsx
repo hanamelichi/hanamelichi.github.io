@@ -132,7 +132,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-01 20:00+08:00",
         "type": "rest",
-        "title": "加班无荔"
+        "title": "加班无荔",
+        "cancelled": true
       },
       {
         "date": "2026-12-01 23:00+08:00",
