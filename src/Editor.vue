@@ -20,8 +20,14 @@ watch(weeks, value => {
   catch { error.value = '浏览器无法保存草稿，请及时导出。' }
 }, { deep: true })
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
-const emptyForm = () => ({ date: today, time: '20:00', type: 'game', title: '', rec: '', dynamic: '', cancelled: false, reason: '' })
+const emptyForm = () => ({ date: today, time: '20:00', type: 'game', title: '', rec: '', dynamic: dynamicForDate(today), cancelled: false, reason: '' })
 const form = ref(emptyForm())
+// Refresh only on ISO week changes so unsaved input survives date changes within the same week.
+watch(() => {
+  const { year, week } = weekOf(form.value.date)
+  return `${year}-${week}`
+}, () => { form.value.dynamic = dynamicForDate(form.value.date) }, { flush: 'sync' })
+const storedDynamic = computed(() => dynamicForDate(form.value.date))
 const editing = ref<{ week: number; item: number } | null>(null)
 const query = ref('')
 const filterMonth = ref('')
@@ -37,6 +43,10 @@ function weekOf(date: string) {
   d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))
   const year = d.getUTCFullYear()
   return { year, week: Math.ceil(((d.getTime()-Date.UTC(year,0,1))/86400000+1)/7) }
+}
+function dynamicForDate(date: string): string {
+  const { year, week } = weekOf(date)
+  return weeks.value.find(w => w.year === year && w.week === week)?.bilibili_url || ''
 }
 function validate(value: unknown): Week[] {
   if (!Array.isArray(value)) throw new Error('数据必须是周日程数组。')
@@ -54,7 +64,7 @@ function edit(wi: number, ei: number) {
   const w = weeks.value[wi], e = w?.events[ei]
   if (!w || !e) return
   editing.value = { week: wi, item: ei }
-  form.value = { date: e.date.slice(0,10), time: e.date.slice(11,16), type: e.type, title: e.title, rec: e.rec || '', dynamic: w.bilibili_url || '', cancelled: !!e.cancelled, reason: e.reason || '' }
+  form.value = { date: e.date.slice(0,10), time: e.date.slice(11,16), type: e.type, title: e.title, rec: e.rec || '', dynamic: dynamicForDate(e.date.slice(0,10)), cancelled: !!e.cancelled, reason: e.reason || '' }
   notice.value = ''; error.value = ''
   document.getElementById('editor-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -166,10 +176,10 @@ async function importFile(ev: Event) {
           <label>时间<input v-model="form.time" type="time" required></label>
           <label>直播类型<select v-model="form.type"><option v-for="t in categories" :key="t" :value="t">{{category(t)}}</option></select></label>
           <label>标题<input v-model="form.title" placeholder="请输入日程标题"></label>
-          <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="只填写数字，留空保留当周已有 ID"></label>
+          <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="当周无 ID 时可填写数字"><span v-if="storedDynamic" class="small">已自动读取当周动态 ID，修改后保存将更新整周。</span><span v-else class="small">当周尚未设置动态 ID。</span></label>
           <label>录播链接（选填）<input v-model="form.rec" type="url" placeholder="https://..."></label>
         </div>
-        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。动态 ID 属于整周；留空时保留当周已有 ID，填写新 ID 时更新整周。</p>
+        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。动态 ID 属于整周，选择日期后自动读取；留空保留已有 ID，填写新 ID 时更新整周。</p>
         <label class="check"><input v-model="form.cancelled" type="checkbox"> 已取消</label>
         <label v-if="form.cancelled">取消原因<input v-model="form.reason"></label>
         <div class="actions"><button class="primary" type="submit">{{editing ? '保存修改' : '新增日程'}}</button><button type="button" @click="reset">清空 / 取消编辑</button></div>
