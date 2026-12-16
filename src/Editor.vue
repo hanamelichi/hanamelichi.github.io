@@ -20,7 +20,7 @@ watch(weeks, value => {
   catch { error.value = '浏览器无法保存草稿，请及时导出。' }
 }, { deep: true })
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
-const emptyForm = () => ({ date: today, time: '20:00', type: 'game', title: '', rec: '', dynamic: dynamicForDate(today), cancelled: false, reason: '' })
+const emptyForm = (date = today) => ({ date, time: '20:00', type: 'game', title: '', rec: '', dynamic: dynamicForDate(date), cancelled: false, reason: '' })
 const form = ref(emptyForm())
 // Refresh only on ISO week changes so unsaved input survives date changes within the same week.
 watch(() => {
@@ -59,7 +59,12 @@ function validate(value: unknown): Week[] {
   }
   return value as Week[]
 }
-function reset() { editing.value = null; form.value = emptyForm(); error.value = '' }
+function nextDate(date: string): string {
+  const d = new Date(date + 'T00:00:00Z')
+  d.setUTCDate(d.getUTCDate() + 1)
+  return d.toISOString().slice(0, 10)
+}
+function reset(date = today) { editing.value = null; form.value = emptyForm(date); error.value = '' }
 function edit(wi: number, ei: number) {
   const w = weeks.value[wi], e = w?.events[ei]
   if (!w || !e) return
@@ -93,7 +98,7 @@ function save() {
   w.events.push(item)
   w.events.sort((a,b)=>a.date.localeCompare(b.date))
   weeks.value = draft.filter(w=>w.events.length).sort((a,b)=>b.year-a.year || b.week-a.week)
-  reset(); notice.value = '已保存到本机草稿。导出并上传 GitHub 后才会更新公开网站。'
+  reset(old ? f.date : nextDate(f.date)); notice.value = '已保存到本机草稿。导出并上传 GitHub 后才会更新公开网站。'
 }
 function remove(wi: number, ei: number) {
   if (!window.confirm('确定删除这条日程吗？')) return
@@ -179,10 +184,10 @@ async function importFile(ev: Event) {
           <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="当周无 ID 时可填写数字"><span v-if="storedDynamic" class="small">已自动读取当周动态 ID，修改后保存将更新整周。</span><span v-else class="small">当周尚未设置动态 ID。</span></label>
           <label>录播链接（选填）<input v-model="form.rec" type="url" placeholder="https://..."></label>
         </div>
-        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。动态 ID 属于整周，选择日期后自动读取；留空保留已有 ID，填写新 ID 时更新整周。</p>
+        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。新增成功后日期自动顺延一天。动态 ID 属于整周，选择日期后自动读取；留空保留已有 ID，填写新 ID 时更新整周。</p>
         <label class="check"><input v-model="form.cancelled" type="checkbox"> 已取消</label>
         <label v-if="form.cancelled">取消原因<input v-model="form.reason"></label>
-        <div class="actions"><button class="primary" type="submit">{{editing ? '保存修改' : '新增日程'}}</button><button type="button" @click="reset">清空 / 取消编辑</button></div>
+        <div class="actions"><button class="primary" type="submit">{{editing ? '保存修改' : '新增日程'}}</button><button type="button" @click="reset()">清空 / 取消编辑</button></div>
       </form>
     </section>
     <section class="panel"><div class="list-head"><h2>日程列表 · {{count}} 条</h2><input v-model="query" placeholder="搜索日期、标题、类型"><input v-model="filterMonth" type="month"><button @click="filterMonth=''">全部月份</button></div>
