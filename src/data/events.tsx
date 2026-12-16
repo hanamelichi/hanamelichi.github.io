@@ -59,9 +59,121 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-20 20:00+08:00",
         "type": "game",
-        "title": "瓦水友回"
+        "title": "瓦の水友回",
+        "cancelled": true,
+        "reason": "公祭日"
       }
-    ],
-    "bilibili_url": "1281690242008481793"
+    ]
+  },
+  {
+    "year": 2026,
+    "week": 50,
+    "events": [
+      {
+        "date": "2026-12-07 20:00+08:00",
+        "type": "prayer",
+        "title": "来祷告忏悔吧",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=8"
+      },
+      {
+        "date": "2026-12-08 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=9"
+      },
+      {
+        "date": "2026-12-09 20:00+08:00",
+        "type": "rest",
+        "title": "正义的定休"
+      },
+      {
+        "date": "2026-12-10 20:00+08:00",
+        "type": "watch",
+        "title": "萌萌安心看视频",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=10&"
+      },
+      {
+        "date": "2026-12-10 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】被窝煮面",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=11"
+      },
+      {
+        "date": "2026-12-11 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=12"
+      },
+      {
+        "date": "2026-12-12 20:00+08:00",
+        "type": "game",
+        "title": "萌萌安心雀魂",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=13"
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "week": 49,
+    "events": [
+      {
+        "date": "2026-11-30 20:00+08:00",
+        "type": "prayer",
+        "title": "最后一次祷告回啦（本月）",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=30"
+      },
+      {
+        "date": "2026-12-01 20:00+08:00",
+        "type": "rest",
+        "title": "加班无荔"
+      },
+      {
+        "date": "2026-12-01 23:00+08:00",
+        "type": "bed",
+        "title": "加班后的被窝真舒服",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ"
+      },
+      {
+        "date": "2026-12-02 20:00+08:00",
+        "type": "game",
+        "title": "【瓦】糖糖的，很开心"
+      },
+      {
+        "date": "2026-12-03 20:00+08:00",
+        "type": "watch",
+        "title": "一起看视频吧",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=2"
+      },
+      {
+        "date": "2026-12-03 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】来睡个好觉吧",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=3"
+      },
+      {
+        "date": "2026-12-04 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=4"
+      },
+      {
+        "date": "2026-12-05 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=5"
+      },
+      {
+        "date": "2026-12-06 13:21+08:00",
+        "type": "game",
+        "title": "小荔枝开大车",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=6"
+      },
+      {
+        "date": "2026-12-06 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=7"
+      }
+    ]
   }
 ]
