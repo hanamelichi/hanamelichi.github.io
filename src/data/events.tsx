@@ -29,7 +29,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-15 20:00+08:00",
         "type": "game",
-        "title": "【酒鬼女神的酒诡】初见"
+        "title": "初见酒鬼女神的酒诡",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=16"
       },
       {
         "date": "2026-12-16 20:00+08:00",
@@ -144,7 +145,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-02 20:00+08:00",
         "type": "game",
-        "title": "【瓦】糖糖的，很开心"
+        "title": "【瓦】糖糖的，很开心",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=15"
       },
       {
         "date": "2026-12-03 20:00+08:00",
