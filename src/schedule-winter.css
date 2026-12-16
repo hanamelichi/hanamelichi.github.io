@@ -167,19 +167,16 @@
 }
 .winter-schedule .event-chip.type-game { --event-color: #234d7b; --event-bg: #dceafa; --badge-bg: #315b87; --badge-fg: #e9f4ff; }
 .winter-schedule .event-chip.type-watch { --event-color: #5e347b; --event-bg: #eee1f6; --badge-bg: #653c80; --badge-fg: #f5e9ff; }
-.winter-schedule .event-chip.type-collab,
-.winter-schedule .event-chip.type-video-collab { --event-color: #78401c; --event-bg: #f8e7d9; --badge-bg: #864b24; --badge-fg: #fff0df; }
+.winter-schedule .event-chip.type-collab { --event-color: #78401c; --event-bg: #f8e7d9; --badge-bg: #864b24; --badge-fg: #fff0df; }
 .winter-schedule .event-chip.type-fitness { --event-color: #8a343c; --event-bg: #f9e0e3; --badge-bg: #943e49; --badge-fg: #fff0f1; }
-.winter-schedule .event-chip.type-sub,
-.winter-schedule .event-chip.type-video { --event-color: #245f43; --event-bg: #dcefe3; --badge-bg: #2d684a; --badge-fg: #e9fff1; }
-.winter-schedule .event-chip.type-chat,
-.winter-schedule .event-chip.type-radio { --event-color: #225e62; --event-bg: #dceff0; --badge-bg: #306469; --badge-fg: #e5fafa; }
+.winter-schedule .event-chip.type-sub { --event-color: #245f43; --event-bg: #dcefe3; --badge-bg: #2d684a; --badge-fg: #e9fff1; }
+.winter-schedule .event-chip.type-chat { --event-color: #225e62; --event-bg: #dceff0; --badge-bg: #306469; --badge-fg: #e5fafa; }
 .winter-schedule .event-chip.type-sing,
 .winter-schedule .event-chip.type-special { --event-color: #75531e; --event-bg: #f6ebd3; --badge-bg: #785822; --badge-fg: #fff4d9; }
 .winter-schedule .event-chip.type-prayer { --event-color: #88264f; --event-bg: #f5e0eb; --badge-bg: #96335f; --badge-fg: #fff0f8; }
 .winter-schedule .event-chip.type-noodles { --event-color: #80284f; --event-bg: #f7dce8; --badge-bg: #663047; --badge-fg: #f59ac4; }
-.winter-schedule .event-chip.type-rest,
-.winter-schedule .event-chip.type-tbd { --event-color: #435d70; --event-bg: #e7edf2; --badge-bg: #526776; --badge-fg: #f0f7fa; opacity: 1; }
+.winter-schedule .event-chip.type-bed { --event-color: #404f83; --event-bg: #e3e8f8; --badge-bg: #4b5688; --badge-fg: #eef1ff; }
+.winter-schedule .event-chip.type-rest { --event-color: #435d70; --event-bg: #e7edf2; --badge-bg: #526776; --badge-fg: #f0f7fa; opacity: 1; }
 .winter-schedule .event-chip.cancelled .event-title { opacity: 1; }
 .winter-schedule .event-chip.cancelled { border: 1px dashed currentColor; }
 .winter-schedule .event-chip:focus-visible,
