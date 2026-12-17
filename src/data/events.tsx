@@ -867,5 +867,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=24"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 37,
+    "events": [
+      {
+        "date": "2026-09-07 20:00+08:00",
+        "type": "bed",
+        "title": "被窝祷告真的……合适嘛",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=8"
+      },
+      {
+        "date": "2026-09-08 22:50+08:00",
+        "type": "noodles",
+        "title": "【3d麦】含有大量轻语、一些煮",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=9"
+      },
+      {
+        "date": "2026-09-09 20:00+08:00",
+        "type": "chat",
+        "title": "终于不加班啦！播播会加班嘛？",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=10"
+      },
+      {
+        "date": "2026-09-10 20:00+08:00",
+        "type": "game",
+        "title": "(瓦)晚上好！",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=11"
+      },
+      {
+        "date": "2026-09-11 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)想见你很久、一休尼...",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=12"
+      },
+      {
+        "date": "2026-09-12 13:00+08:00",
+        "type": "game",
+        "title": "【3d麦】午间煮面（试运营）",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=13"
+      },
+      {
+        "date": "2026-09-12 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=14"
+      },
+      {
+        "date": "2026-09-13 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)想见你很久、一休尼...",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=15"
+      }
+    ]
   }
 ]
