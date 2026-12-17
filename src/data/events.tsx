@@ -24,7 +24,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-14 20:00+08:00",
         "type": "prayer",
-        "title": "萌萌安心祷告"
+        "title": "萌萌安心祷告",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=14"
       },
       {
         "date": "2026-12-15 20:00+08:00",
@@ -35,7 +36,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-16 20:00+08:00",
         "type": "special",
-        "title": "亲密度upup"
+        "title": "亲密度upup",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=17"
       },
       {
         "date": "2026-12-17 20:00+08:00",
