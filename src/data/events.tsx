@@ -975,5 +975,64 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=7"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 35,
+    "events": [
+      {
+        "date": "2026-08-24 20:00+08:00",
+        "type": "prayer",
+        "title": "请来祷告吧~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=33"
+      },
+      {
+        "date": "2026-08-25 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=34"
+      },
+      {
+        "date": "2026-08-25 22:48+08:00",
+        "type": "noodles",
+        "title": "【3d麦】下雨天、猫娘侍奉",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=35"
+      },
+      {
+        "date": "2026-08-26 19:30+08:00",
+        "type": "chat",
+        "title": "突击播一会！！！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=36"
+      },
+      {
+        "date": "2026-08-27 20:00+08:00",
+        "type": "watch",
+        "title": "可爱鬼出没！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=37"
+      },
+      {
+        "date": "2026-08-28 20:00+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)【I_NORI】和ai少女一起冒险！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=38"
+      },
+      {
+        "date": "2026-08-28 22:40+08:00",
+        "type": "noodles",
+        "title": "(煮面)bilibili主播的直播间",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=39"
+      },
+      {
+        "date": "2026-08-29 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂)“【3d麦】今晚耳朵归我了”",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=40"
+      },
+      {
+        "date": "2026-08-30 20:00+08:00",
+        "type": "game",
+        "title": "【瓦水友回】瓦学妹出现"
+      }
+    ]
   }
 ]
