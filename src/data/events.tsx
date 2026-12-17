@@ -35,7 +35,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-12-16 20:00+08:00",
-        "type": "special",
+        "type": "chat",
         "title": "亲密度upup",
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=17"
       },
@@ -320,7 +320,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-11-10 20:00+08:00",
         "type": "game",
-        "title": "【瓦】萌萌的安心杂谈",
+        "title": "(瓦)萌萌的安心杂谈",
         "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=10"
       },
       {
@@ -361,7 +361,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-11-15 20:00+08:00",
         "type": "game",
-        "title": "“带过最差的一届学生”",
+        "title": "(雀魂)“带过最差的一届学生”",
         "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=16"
       }
     ],
@@ -480,5 +480,53 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1263511457919664134"
+  },
+  {
+    "year": 2026,
+    "week": 43,
+    "events": [
+      {
+        "date": "2026-10-19 19:40+08:00",
+        "type": "game",
+        "title": "(瓦+杂谈)生活不易，小荔叹气",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=28"
+      },
+      {
+        "date": "2026-10-20 20:00+08:00",
+        "type": "chat",
+        "title": "来聊聊天吧~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=29"
+      },
+      {
+        "date": "2026-10-21 21:03+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)来聊聊天吧~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=30"
+      },
+      {
+        "date": "2026-10-22 20:00+08:00",
+        "type": "chat",
+        "title": "悠哉萌音日常",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=31"
+      },
+      {
+        "date": "2026-10-23 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)悠哉萌音日常",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=32"
+      },
+      {
+        "date": "2026-10-24 13:54+08:00",
+        "type": "game",
+        "title": "【瓦】我要上黄金！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=33"
+      },
+      {
+        "date": "2026-10-24 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】友人局！吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=34"
+      }
+    ]
   }
 ]
