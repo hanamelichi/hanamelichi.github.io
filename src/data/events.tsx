@@ -534,5 +534,67 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=35"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 42,
+    "events": [
+      {
+        "date": "2026-10-12 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告祷告！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=20"
+      },
+      {
+        "date": "2026-10-13 23:01+08:00",
+        "type": "noodles",
+        "title": "【3d麦】安心睡个好觉吧",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=21"
+      },
+      {
+        "date": "2026-10-14 19:05+08:00",
+        "type": "game",
+        "title": "【瓦】和妹妹们一起训练！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=22"
+      },
+      {
+        "date": "2026-10-15 21:18+08:00",
+        "type": "watch",
+        "title": "一起看视频吧~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=23"
+      },
+      {
+        "date": "2026-10-15 23:00+08:00",
+        "type": "noodles",
+        "title": "助眠❤",
+        "cancelled": true,
+        "reason": "因加班开播时间推迟"
+      },
+      {
+        "date": "2026-10-16 20:00+08:00",
+        "type": "game",
+        "title": "一起打雀吧~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=24"
+      },
+      {
+        "date": "2026-10-17 08:58+08:00",
+        "type": "game",
+        "title": "【瓦】和妹妹们一起训练！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=25"
+      },
+      {
+        "date": "2026-10-17 20:45+08:00",
+        "type": "bed",
+        "title": "酒店的被窝被窝zzz",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=26"
+      },
+      {
+        "date": "2026-10-18 21:26+08:00",
+        "type": "game",
+        "title": "【瓦】白菜杯！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=27"
+      }
+    ],
+    "bilibili_url": "1258323618444607510"
   }
 ]
