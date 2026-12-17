@@ -11,7 +11,34 @@ const hourInBeijing = new Intl.DateTimeFormat('en-GB', {
 })
 const now = ref(new Date())
 const todayKey = computed(() => dateInBeijing.format(now.value))
+
+const themeKey = 'hanamelichi.schedule.theme'
+const themeOptions = [
+  { value: 'auto', label: '自动' },
+  { value: 'light', label: '浅色' },
+  { value: 'dark', label: '深色' }
+] as const
+type ThemeMode = typeof themeOptions[number]['value']
+
+function readTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(themeKey)
+    return saved === 'light' || saved === 'dark' ? saved : 'auto'
+  } catch {
+    return 'auto'
+  }
+}
+const themeMode = ref<ThemeMode>(readTheme())
+function setTheme(mode: ThemeMode) {
+  themeMode.value = mode
+  try {
+    localStorage.setItem(themeKey, mode)
+  } catch {
+    // Storage can be disabled. Keep the selection for this page.
+  }
+}
 const isNight = computed(() => {
+  if (themeMode.value !== 'auto') return themeMode.value === 'dark'
   const hour = Number(hourInBeijing.format(now.value))
   return hour >= 18 || hour < 7
 })
@@ -34,6 +61,8 @@ const query = ref('')
 const showRest = ref(true)
 const use24h = ref(true)
 const settingsOpen = ref(false)
+const settingsWrap = ref<HTMLElement | null>(null)
+const settingsButton = ref<HTMLButtonElement | null>(null)
 const selected = ref<EventItem | null>(null)
 const detailPanel = ref<HTMLElement | null>(null)
 const detailPosition = ref({ left: '0px', top: '0px', visibility: 'hidden' as 'hidden' | 'visible' })
@@ -77,8 +106,19 @@ function outsideDetail(event: PointerEvent) {
   if (selected.value && target instanceof Node &&
       !detailPanel.value?.contains(target) && !activeAnchor?.contains(target)) closeDetail()
 }
-function escapeDetail(event: KeyboardEvent) {
-  if (event.key === 'Escape' && selected.value) closeDetail(true)
+function outsideSettings(event: Event) {
+  if (settingsOpen.value && event.target instanceof Node && !settingsWrap.value?.contains(event.target)) {
+    settingsOpen.value = false
+  }
+}
+function onEscape(event: KeyboardEvent) {
+  if (event.key !== 'Escape') return
+  if (settingsOpen.value) {
+    settingsOpen.value = false
+    settingsButton.value?.focus({ preventScroll: true })
+  } else if (selected.value) {
+    closeDetail(true)
+  }
 }
 function onDetailScroll(event: Event) {
   if (selected.value && !(event.target instanceof Node && detailPanel.value?.contains(event.target))) closeDetail()
@@ -90,7 +130,9 @@ onMounted(() => {
   window.addEventListener('pageshow', syncClock)
   window.addEventListener('focus', syncClock)
   document.addEventListener('pointerdown', outsideDetail)
-  document.addEventListener('keydown', escapeDetail)
+  document.addEventListener('pointerdown', outsideSettings, true)
+  document.addEventListener('focusin', outsideSettings)
+  document.addEventListener('keydown', onEscape)
   window.addEventListener('scroll', onDetailScroll, true)
   window.addEventListener('resize', onDetailResize)
 })
@@ -100,7 +142,9 @@ onUnmounted(() => {
   window.removeEventListener('pageshow', syncClock)
   window.removeEventListener('focus', syncClock)
   document.removeEventListener('pointerdown', outsideDetail)
-  document.removeEventListener('keydown', escapeDetail)
+  document.removeEventListener('pointerdown', outsideSettings, true)
+  document.removeEventListener('focusin', outsideSettings)
+  document.removeEventListener('keydown', onEscape)
   window.removeEventListener('scroll', onDetailScroll, true)
   window.removeEventListener('resize', onDetailResize)
 })
@@ -181,7 +225,7 @@ const dynamicLink = computed(() => {
 </script>
 
 <template>
-  <main class="schedule-page winter-schedule" :class="{ 'is-night': isNight }" @keydown.esc="settingsOpen = false">
+  <main class="schedule-page winter-schedule" :class="{ 'is-night': isNight }">
     <header class="page-header">
       <h1>schedule</h1>
       <p class="winter-sr-only">活动/直播日程</p>
@@ -204,9 +248,22 @@ const dynamicLink = computed(() => {
             <button v-if="query" class="clear-search" aria-label="清空搜索" @click.prevent="query = ''">×</button>
             <span class="event-count">{{ filtered.length.toLocaleString('zh-CN') }} 场</span>
           </label>
-          <div class="settings-wrap">
-            <button class="icon-button settings-button" aria-label="日历设置" :aria-expanded="settingsOpen" @click="settingsOpen = !settingsOpen">⚙</button>
-            <div v-if="settingsOpen" class="settings-menu">
+          <div ref="settingsWrap" class="settings-wrap">
+            <button ref="settingsButton" type="button" class="icon-button settings-button" aria-label="日历设置"
+              :aria-expanded="settingsOpen" aria-controls="calendar-settings" @click="settingsOpen = !settingsOpen">⚙</button>
+            <div v-show="settingsOpen" id="calendar-settings" class="settings-menu">
+              <div class="theme-picker" role="group" aria-labelledby="theme-heading" aria-describedby="theme-note">
+                <div id="theme-heading">外观</div>
+                <div class="theme-options">
+                  <button v-for="option in themeOptions" :key="option.value" type="button"
+                    :aria-pressed="themeMode === option.value" @click="setTheme(option.value)">
+                    {{ option.label }}
+                  </button>
+                </div>
+                <p id="theme-note">{{ themeMode === 'auto'
+                  ? '北京时间 18:00 至次日 07:00 使用深色'
+                  : '已固定为' + (isNight ? '深色' : '浅色') + '，不随时间切换' }}</p>
+              </div>
               <label><input v-model="showRest" type="checkbox" /> 显示休息日</label>
               <label><input v-model="use24h" type="checkbox" /> 24 小时制</label>
             </div>

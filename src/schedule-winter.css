@@ -86,12 +86,55 @@
 .winter-schedule .search-box:focus-within { border-color: var(--accent); }
 .winter-schedule .event-count { color: #435d70; }
 .winter-schedule .settings-menu {
+  width: min(248px, calc(100vw - 48px));
+  padding: 14px 16px 9px;
   background: #f4f9fc;
   color: var(--ink);
   border: 1px solid #a8c1d2;
   box-shadow: 0 8px 20px #1e466622;
   accent-color: var(--accent);
 }
+.winter-schedule .theme-picker {
+  padding-bottom: 11px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.winter-schedule .theme-options {
+  display: flex;
+  gap: 3px;
+  margin: 8px 0;
+  padding: 3px;
+  background: var(--line);
+  border-radius: 7px;
+}
+.winter-schedule .theme-options button {
+  flex: 1;
+  min-height: 32px;
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-weight: 500;
+}
+.winter-schedule .theme-options button:hover { background: var(--line); }
+.winter-schedule .theme-options button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+}
+.winter-schedule.is-night .theme-options button[aria-pressed="true"] { color: #0b2844; }
+.winter-schedule .theme-options button:focus-visible { outline-offset: 1px; }
+.winter-schedule .theme-picker p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.winter-schedule .settings-menu label { cursor: pointer; min-height: 24px; }
+.winter-schedule .settings-menu input { margin: 0; cursor: pointer; }
 .winter-schedule .calendar-scroll {
   flex: 1;
   display: flex;
