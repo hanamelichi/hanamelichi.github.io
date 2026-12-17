@@ -526,6 +526,12 @@ export const events: WeekItem[] = [
         "type": "game",
         "title": "【雀魂】友人局！吃四就汪汪汪",
         "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=34"
+      },
+      {
+        "date": "2026-10-25 19:22+08:00",
+        "type": "game",
+        "title": "情绪稳定の教妹妹开车！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=35"
       }
     ]
   }
