@@ -188,5 +188,64 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1276525165846462467"
+  },
+  {
+    "year": 2026,
+    "week": 48,
+    "events": [
+      {
+        "date": "2026-11-23 20:00+08:00",
+        "type": "prayer",
+        "title": "萌萌的安心祷告",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=24"
+      },
+      {
+        "date": "2026-11-24 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=25"
+      },
+      {
+        "date": "2026-11-25 20:00+08:00",
+        "type": "rest",
+        "title": "正义的定休！"
+      },
+      {
+        "date": "2026-11-26 20:00+08:00",
+        "type": "watch",
+        "title": "萌萌的安心视频鉴赏",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=26"
+      },
+      {
+        "date": "2026-11-26 23:00+08:00",
+        "type": "noodles",
+        "title": "【3dio】小煮一会",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=27"
+      },
+      {
+        "date": "2026-11-27 20:00+08:00",
+        "type": "game",
+        "title": "雀魂、吃四就汪汪汪"
+      },
+      {
+        "date": "2026-11-28 20:00+08:00",
+        "type": "rest",
+        "title": "",
+        "cancelled": true
+      },
+      {
+        "date": "2026-11-28 22:00+08:00",
+        "type": "bed",
+        "title": "好累的一天，来聊聊",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=28"
+      },
+      {
+        "date": "2026-11-29 20:00+08:00",
+        "type": "chat",
+        "title": "工一会然后瓦",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=29"
+      }
+    ],
+    "bilibili_url": "1274255756674203651"
   }
 ]
