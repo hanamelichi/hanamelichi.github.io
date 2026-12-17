@@ -47,7 +47,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-17 23:00+08:00",
         "type": "noodles",
-        "title": "煮面❤"
+        "title": "【3d麦】雨夜的煮煮。。"
       },
       {
         "date": "2026-12-18 20:00+08:00",
@@ -734,5 +734,138 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1253305507537485845"
+  },
+  {
+    "year": 2026,
+    "week": 39,
+    "events": [
+      {
+        "date": "2026-09-21 20:00+08:00",
+        "type": "prayer",
+        "title": "萌萌的、安心祷告吧",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=25"
+      },
+      {
+        "date": "2026-09-22 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+煮面)萌萌的、安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=26"
+      },
+      {
+        "date": "2026-09-23 20:00+08:00",
+        "type": "watch",
+        "title": "萌萌的、安心视频鉴赏",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=27"
+      },
+      {
+        "date": "2026-09-24 19:02+08:00",
+        "type": "chat",
+        "title": "萌萌的、安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=28"
+      },
+      {
+        "date": "2026-09-24 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】萌萌的、安心煮面",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=29"
+      },
+      {
+        "date": "2026-09-25 13:56+08:00",
+        "type": "game",
+        "title": "中秋快乐！打瓦吗？",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=30"
+      },
+      {
+        "date": "2026-09-25 20:00+08:00",
+        "type": "chat",
+        "title": "中秋快乐！",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=31"
+      },
+      {
+        "date": "2026-09-26 14:07+08:00",
+        "type": "game",
+        "title": "萌萌的、安心瓦瓦",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=32"
+      },
+      {
+        "date": "2026-09-26 19:53+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=33"
+      },
+      {
+        "date": "2026-09-27 14:43+08:00",
+        "type": "game",
+        "title": "(瓦)悠哉萌音午台",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=34"
+      },
+      {
+        "date": "2026-09-27 21:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】悠哉萌音煮面晚台",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=35"
+      }
+    ],
+    "bilibili_url": "1250870943936413732"
+  },
+  {
+    "year": 2026,
+    "week": 38,
+    "events": [
+      {
+        "date": "2026-09-14 20:00+08:00",
+        "type": "prayer",
+        "title": "来祷告吧！！",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=17"
+      },
+      {
+        "date": "2026-09-15 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的、安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=18"
+      },
+      {
+        "date": "2026-09-15 22:21+08:00",
+        "type": "noodles",
+        "title": "【3d麦】萌萌的、安心煮面",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=19"
+      },
+      {
+        "date": "2026-09-16 20:00+08:00",
+        "type": "rest",
+        "title": "定休",
+        "cancelled": true
+      },
+      {
+        "date": "2026-09-16 20:30+08:00",
+        "type": "chat",
+        "title": "小播一会，随时下播",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=20"
+      },
+      {
+        "date": "2026-09-17 19:38+08:00",
+        "type": "watch",
+        "title": "萌萌的、安心视频鉴赏",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=21"
+      },
+      {
+        "date": "2026-09-18 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的、安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=22"
+      },
+      {
+        "date": "2026-09-19 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=23"
+      },
+      {
+        "date": "2026-09-20 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的、安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=24"
+      }
+    ]
   }
 ]
