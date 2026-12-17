@@ -306,5 +306,65 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1271667437574553603"
+  },
+  {
+    "year": 2026,
+    "week": 46,
+    "events": [
+      {
+        "date": "2026-11-09 20:00+08:00",
+        "type": "prayer",
+        "title": "萌萌的安心祷告",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=9"
+      },
+      {
+        "date": "2026-11-10 20:00+08:00",
+        "type": "game",
+        "title": "【瓦】萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=10"
+      },
+      {
+        "date": "2026-11-11 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-11-12 20:00+08:00",
+        "type": "watch",
+        "title": "一起看视频吧~",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=11"
+      },
+      {
+        "date": "2026-11-13 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=12"
+      },
+      {
+        "date": "2026-11-13 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】萌萌的安心助眠",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=13"
+      },
+      {
+        "date": "2026-11-14 14:50+08:00",
+        "type": "game",
+        "title": "萌萌的安心打瓦",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=14"
+      },
+      {
+        "date": "2026-11-14 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】萌萌的安心雀魂",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=15"
+      },
+      {
+        "date": "2026-11-15 20:00+08:00",
+        "type": "game",
+        "title": "“带过最差的一届学生”",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=16"
+      }
+    ],
+    "bilibili_url": "1269021793578909697"
   }
 ]
