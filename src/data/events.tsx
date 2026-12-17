@@ -904,7 +904,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-09-12 13:00+08:00",
-        "type": "game",
+        "type": "noodles",
         "title": "【3d麦】午间煮面（试运营）",
         "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=13"
       },
