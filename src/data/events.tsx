@@ -921,5 +921,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=15"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 36,
+    "events": [
+      {
+        "date": "2026-08-31 20:00+08:00",
+        "type": "prayer",
+        "title": "最后一次祷告了...",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=41"
+      },
+      {
+        "date": "2026-09-01 20:00+08:00",
+        "type": "prayer",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp"
+      },
+      {
+        "date": "2026-09-02 19:25+08:00",
+        "type": "chat",
+        "title": "想见你一会，就一会~",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=2"
+      },
+      {
+        "date": "2026-09-03 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)想见你很久、一休尼...",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=3"
+      },
+      {
+        "date": "2026-09-04 20:00+08:00",
+        "type": "chat",
+        "title": "想见你很久、一休尼...",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=4"
+      },
+      {
+        "date": "2026-09-04 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】想见你很久、一休尼...",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=5"
+      },
+      {
+        "date": "2026-09-05 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】打雀吗？不许汪",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=6"
+      },
+      {
+        "date": "2026-09-06 20:00+08:00",
+        "type": "game",
+        "title": "【瓦水友回】打瓦吗？不许叫妈妈",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=7"
+      }
+    ]
   }
 ]
