@@ -656,5 +656,83 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=19"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 40,
+    "events": [
+      {
+        "date": "2026-09-28 20:53+08:00",
+        "type": "prayer",
+        "title": "悠哉萌音祷告晚台",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=36"
+      },
+      {
+        "date": "2026-09-29 20:00+08:00",
+        "type": "rest",
+        "title": "休息"
+      },
+      {
+        "date": "2026-09-30 19:33+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)悠哉萌音晚台",
+        "rec": "https://www.bilibili.com/video/BV1bmtm69EDp/?p=37"
+      },
+      {
+        "date": "2026-10-01 10:02+08:00",
+        "type": "chat",
+        "title": "悠哉萌音早台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m"
+      },
+      {
+        "date": "2026-10-01 19:56+08:00",
+        "type": "game",
+        "title": "(瓦)悠哉萌音晚台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=2"
+      },
+      {
+        "date": "2026-10-02 14:17+08:00",
+        "type": "chat",
+        "title": "悠哉萌音午台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=3"
+      },
+      {
+        "date": "2026-10-02 19:53+08:00",
+        "type": "watch",
+        "title": "悠哉萌音看视频",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=4"
+      },
+      {
+        "date": "2026-10-03 14:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)悠哉萌音工作午台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=5"
+      },
+      {
+        "date": "2026-10-03 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂友人回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=6"
+      },
+      {
+        "date": "2026-10-03 23:21+08:00",
+        "type": "noodles",
+        "title": "【3dio】萌萌的、很安心安睡",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=7"
+      },
+      {
+        "date": "2026-10-04 13:16+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)悠哉萌音工作午台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=8"
+      },
+      {
+        "date": "2026-10-04 20:00+08:00",
+        "type": "chat",
+        "title": "悠哉萌音晚台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=9"
+      }
+    ],
+    "bilibili_url": "1253305507537485845"
   }
 ]
