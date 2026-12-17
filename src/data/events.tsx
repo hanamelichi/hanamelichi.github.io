@@ -230,7 +230,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-11-28 20:00+08:00",
         "type": "rest",
-        "title": "",
+        "title": "出门",
         "cancelled": true
       },
       {
@@ -247,5 +247,64 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1274255756674203651"
+  },
+  {
+    "year": 2026,
+    "week": 47,
+    "events": [
+      {
+        "date": "2026-11-16 20:00+08:00",
+        "type": "prayer",
+        "title": "来祷告吧！",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=17"
+      },
+      {
+        "date": "2026-11-17 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=18"
+      },
+      {
+        "date": "2026-11-18 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=19"
+      },
+      {
+        "date": "2026-11-19 20:00+08:00",
+        "type": "watch",
+        "title": "“萌萌的安心杂谈”",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=20"
+      },
+      {
+        "date": "2026-11-19 23:00+08:00",
+        "type": "noodles",
+        "title": "【3dio】萌萌的安心煮煮",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=21"
+      },
+      {
+        "date": "2026-11-20 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=22"
+      },
+      {
+        "date": "2026-11-21 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪"
+      },
+      {
+        "date": "2026-11-22 20:00+08:00",
+        "type": "game",
+        "title": "荔枝老师带过最差的一届"
+      },
+      {
+        "date": "2026-11-22 23:00+08:00",
+        "type": "noodles",
+        "title": "“荔枝老师带过最差的一届”",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=23"
+      }
+    ],
+    "bilibili_url": "1271667437574553603"
   }
 ]
