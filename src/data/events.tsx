@@ -934,7 +934,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-09-01 20:00+08:00",
-        "type": "prayer",
+        "type": "chat",
         "title": "情绪稳定温柔可爱",
         "rec": "https://www.bilibili.com/video/BV1bmtm69EDp"
       },
