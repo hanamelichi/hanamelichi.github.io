@@ -596,5 +596,65 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1258323618444607510"
+  },
+  {
+    "year": 2026,
+    "week": 41,
+    "events": [
+      {
+        "date": "2026-10-05 14:00+08:00",
+        "type": "chat",
+        "title": "悠哉萌音午台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=10"
+      },
+      {
+        "date": "2026-10-05 19:58+08:00",
+        "type": "prayer",
+        "title": "适合祷告的晚上",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=11"
+      },
+      {
+        "date": "2026-10-06 19:53+08:00",
+        "type": "special",
+        "title": "今天过生日啦！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=12"
+      },
+      {
+        "date": "2026-10-07 21:50+08:00",
+        "type": "noodles",
+        "title": "【3d麦】复工前最后一煮",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=13"
+      },
+      {
+        "date": "2026-10-08 20:00+08:00",
+        "type": "chat",
+        "title": "悠哉萌音晚台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=14"
+      },
+      {
+        "date": "2026-10-09 20:00+08:00",
+        "type": "chat",
+        "title": "悠哉萌音晚台",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=15"
+      },
+      {
+        "date": "2026-10-10 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】水友回！吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=16"
+      },
+      {
+        "date": "2026-10-11 16:19+08:00",
+        "type": "game",
+        "title": "悠哉萌音午台（工作）",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=17"
+      },
+      {
+        "date": "2026-10-11 19:57+08:00",
+        "type": "game",
+        "title": "【瓦】我要当小糖人！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=19"
+      }
+    ]
   }
 ]
