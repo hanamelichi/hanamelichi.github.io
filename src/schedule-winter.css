@@ -243,3 +243,85 @@ section.winter-popover a:focus-visible { outline: 2px solid #245a84; outline-off
 @media (prefers-reduced-motion: reduce) {
   .winter-schedule *, .winter-popover * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 夜景仅用于公开月历。详情弹窗通过 Teleport 渲染在 body 下。 */
+.schedule-page.winter-schedule.is-night {
+  color-scheme: dark;
+  --ink: #eff7ff;
+  --muted: #c0d4e6;
+  --accent: #a8e6ff;
+  --line: rgba(178, 218, 247, .17);
+  --surface: rgba(7, 23, 43, .73);
+  background-color: #0e253e;
+  background-image:
+    linear-gradient(180deg, rgba(3, 16, 38, .35), rgba(5, 21, 45, .18) 24%, rgba(6, 21, 42, .22) 65%, rgba(3, 15, 34, .48)),
+    url('/winter-night-wm.webp');
+}
+.winter-schedule.is-night .page-header h1 {
+  color: #f6fcff;
+  text-shadow: 0 2px 10px rgba(0, 15, 35, .55);
+}
+.winter-schedule.is-night .calendar-panel { border-color: rgba(184, 224, 255, .24); }
+.winter-schedule.is-night .calendar-scroll { scrollbar-color: #587a97 #112840; }
+.winter-schedule.is-night .week-header {
+  color: #d1e3f2;
+  background: rgba(5, 19, 36, .16);
+}
+.winter-schedule.is-night .day-cell:hover { background: rgba(169, 222, 255, .065); }
+.winter-schedule.is-night .current-day { background: rgba(78, 196, 224, .12); }
+.winter-schedule.is-night .current-day:hover { background: rgba(78, 196, 224, .18); }
+.winter-schedule.is-night .week-number,
+.winter-schedule.is-night .outside-month .day-number,
+.winter-schedule.is-night .search-box input::placeholder,
+.winter-schedule.is-night .event-count { color: var(--muted); }
+.winter-schedule.is-night .day-number.today-number {
+  color: #0b2844;
+  background: #9fe7f4;
+}
+.winter-schedule.is-night .icon-button:hover,
+.winter-schedule.is-night .today-button:hover {
+  background: #264765;
+  border-color: #547b9b;
+}
+.winter-schedule.is-night .search-box {
+  background: rgba(8, 25, 44, .66);
+  border-color: #6988a4;
+}
+.winter-schedule.is-night .search-box:focus-within { border-color: var(--accent); }
+.winter-schedule.is-night .settings-menu,
+section.event-popover.winter-popover.is-night {
+  color-scheme: dark;
+  background: #112a43;
+  color: #eff7ff;
+  border-color: #496984;
+  box-shadow: 0 8px 26px rgba(0, 10, 24, .4);
+}
+.winter-schedule.is-night .event-chip {
+  --event-color: #dbe8f4;
+  --event-bg: #2d4055;
+  --badge-bg: #acc2d5;
+  --badge-fg: #0c2033;
+}
+.winter-schedule.is-night .event-chip:hover { filter: brightness(1.12); }
+.winter-schedule.is-night .event-chip.type-game { --event-color: #d1e8ff; --event-bg: #1d426b; --badge-bg: #95caff; }
+.winter-schedule.is-night .event-chip.type-watch { --event-color: #efddff; --event-bg: #443461; --badge-bg: #d9b5ff; }
+.winter-schedule.is-night .event-chip.type-collab { --event-color: #ffe1c9; --event-bg: #573b2a; --badge-bg: #ffc698; }
+.winter-schedule.is-night .event-chip.type-fitness { --event-color: #ffdddd; --event-bg: #59303b; --badge-bg: #ffa8ac; }
+.winter-schedule.is-night .event-chip.type-sub { --event-color: #d3f5db; --event-bg: #204938; --badge-bg: #9ae3b3; }
+.winter-schedule.is-night .event-chip.type-chat { --event-color: #c4f8f4; --event-bg: #16464e; --badge-bg: #81dfd9; }
+.winter-schedule.is-night .event-chip.type-special { --event-color: #ffebc3; --event-bg: #544223; --badge-bg: #ffcf7f; }
+.winter-schedule.is-night .event-chip.type-prayer { --event-color: #ffe2f1; --event-bg: #632c4a; --badge-bg: #ffadd7; }
+.winter-schedule.is-night .event-chip.type-noodles { --event-color: #ffd3e2; --event-bg: #4c2b40; --badge-bg: #efa6bd; }
+.winter-schedule.is-night .event-chip.type-bed { --event-color: #dce3ff; --event-bg: #313d65; --badge-bg: #b8c7ff; }
+.winter-schedule.is-night .event-chip.type-rest { --event-color: #d6e2ed; --event-bg: #303f51; --badge-bg: #afc0cf; }
+.winter-schedule.is-night :focus-visible,
+section.winter-popover.is-night a:focus-visible { outline-color: #a8e6ff; }
+section.winter-popover.is-night .popover-date { color: #c0d4e6; }
+section.winter-popover.is-night .popover-label { color: #0c2033; }
+section.winter-popover.is-night .popover-cancelled { color: #ffabb8; }
+section.winter-popover.is-night .popover-links { border-top-color: #355575; }
+section.winter-popover.is-night .popover-links a { color: #a8e6ff; }
+section.winter-popover.is-night .popover-links a:hover { color: #f6fbff; background: #244766; }
+@media (prefers-reduced-transparency: reduce) {
+  .winter-schedule.is-night .calendar-panel { background: #0e253e; }
+}

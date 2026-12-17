@@ -5,9 +5,31 @@ import { eventTypeMap } from './data/maps'
 
 type CalendarDay = { key: string; day: number; month: number; inMonth: boolean; items: EventItem[] }
 const zone = 'Asia/Shanghai'
-const todayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(new Date())
-const [todayYear, todayMonth] = todayKey.split('-').map(Number)
-const month = ref(new Date(Date.UTC(todayYear!, todayMonth! - 1, 1)))
+const dateInBeijing = new Intl.DateTimeFormat('sv-SE', { timeZone: zone })
+const hourInBeijing = new Intl.DateTimeFormat('en-GB', {
+  timeZone: zone, hour: '2-digit', hourCycle: 'h23'
+})
+const now = ref(new Date())
+const todayKey = computed(() => dateInBeijing.format(now.value))
+const isNight = computed(() => {
+  const hour = Number(hourInBeijing.format(now.value))
+  return hour >= 18 || hour < 7
+})
+function currentMonth() {
+  const [year, monthNumber] = todayKey.value.split('-').map(Number)
+  return new Date(Date.UTC(year, monthNumber - 1, 1))
+}
+const month = ref(currentMonth())
+
+// Beijing's offset is a whole number of hours. Re-align after sleep and page restores.
+const hourMs = 60 * 60 * 1000
+let clockTimer: number | undefined
+function syncClock() {
+  window.clearTimeout(clockTimer)
+  now.value = new Date()
+  clockTimer = window.setTimeout(syncClock, hourMs - now.value.getTime() % hourMs)
+}
+
 const query = ref('')
 const showRest = ref(true)
 const use24h = ref(true)
@@ -63,12 +85,20 @@ function onDetailScroll(event: Event) {
 }
 function onDetailResize() { if (selected.value) positionDetail() }
 onMounted(() => {
+  syncClock()
+  document.addEventListener('visibilitychange', syncClock)
+  window.addEventListener('pageshow', syncClock)
+  window.addEventListener('focus', syncClock)
   document.addEventListener('pointerdown', outsideDetail)
   document.addEventListener('keydown', escapeDetail)
   window.addEventListener('scroll', onDetailScroll, true)
   window.addEventListener('resize', onDetailResize)
 })
 onUnmounted(() => {
+  window.clearTimeout(clockTimer)
+  document.removeEventListener('visibilitychange', syncClock)
+  window.removeEventListener('pageshow', syncClock)
+  window.removeEventListener('focus', syncClock)
   document.removeEventListener('pointerdown', outsideDetail)
   document.removeEventListener('keydown', escapeDetail)
   window.removeEventListener('scroll', onDetailScroll, true)
@@ -110,7 +140,7 @@ function shiftMonth(n: number) {
   closeDetail()
   month.value = new Date(Date.UTC(month.value.getUTCFullYear(), month.value.getUTCMonth() + n, 1))
 }
-function goToday() { closeDetail(); month.value = new Date(Date.UTC(todayYear!, todayMonth! - 1, 1)) }
+function goToday() { closeDetail(); month.value = currentMonth() }
 function isoWeek(date: Date) {
   const d = new Date(date)
   d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))
@@ -151,7 +181,7 @@ const dynamicLink = computed(() => {
 </script>
 
 <template>
-  <main class="schedule-page winter-schedule" @keydown.esc="settingsOpen = false">
+  <main class="schedule-page winter-schedule" :class="{ 'is-night': isNight }" @keydown.esc="settingsOpen = false">
     <header class="page-header">
       <h1>schedule</h1>
       <p class="winter-sr-only">活动/直播日程</p>
@@ -206,7 +236,7 @@ const dynamicLink = computed(() => {
     </section>
 
     <Teleport to="body">
-      <section v-if="selected" ref="detailPanel" class="event-popover winter-popover" :class="'type-' + selected.type" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
+      <section v-if="selected" ref="detailPanel" class="event-popover winter-popover" :class="['type-' + selected.type, { 'is-night': isNight }]" :style="detailPosition" role="dialog" aria-label="日程详情" tabindex="-1">
         <div class="popover-content">
           <span class="popover-label">{{ label(selected) }}</span>
           <h2>{{ title(selected) }}</h2>
