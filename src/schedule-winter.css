@@ -147,7 +147,8 @@
   width: 100%;
   min-width: 1120px;
   min-height: max(0px, calc(70svh - 56px));
-  grid-template-rows: 30px repeat(var(--week-count), minmax(min-content, 1fr));
+  /* Size each week independently so a busy day only expands its own row. */
+  grid-template-rows: 30px repeat(var(--week-count), auto);
 }
 .winter-schedule .week-header {
   color: #3c566a;
@@ -279,7 +280,7 @@ section.winter-popover a:focus-visible { outline: 2px solid #245a84; outline-off
   .winter-schedule .calendar-panel { width: calc(100% - 20px); min-height: 0; }
   .winter-schedule .calendar-toolbar { padding: 10px 10px 8px; gap: 8px; }
   .winter-schedule .search-box { width: auto; }
-  .winter-schedule .calendar-grid { min-height: 500px; grid-template-rows: 30px repeat(var(--week-count), minmax(min-content, 1fr)); }
+  .winter-schedule .calendar-grid { min-height: 500px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .winter-schedule .calendar-panel { background: #f5f9fc; }
