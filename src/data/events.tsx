@@ -366,5 +366,119 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1269021793578909697"
+  },
+  {
+    "year": 2026,
+    "week": 45,
+    "events": [
+      {
+        "date": "2026-11-02 20:00+08:00",
+        "type": "prayer",
+        "title": "来祷告吧~",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=2"
+      },
+      {
+        "date": "2026-11-03 20:00+08:00",
+        "type": "chat",
+        "title": "来瓦祷告吧~",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=3"
+      },
+      {
+        "date": "2026-11-04 20:00+08:00",
+        "type": "rest",
+        "title": ""
+      },
+      {
+        "date": "2026-11-05 20:00+08:00",
+        "type": "watch",
+        "title": "荔枝的音乐电台~有你喜欢的歌吗？",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=4"
+      },
+      {
+        "date": "2026-11-06 20:00+08:00",
+        "type": "chat",
+        "title": "萌萌的安心杂谈",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=5"
+      },
+      {
+        "date": "2026-11-06 23:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】萌萌的安心煮面",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=6"
+      },
+      {
+        "date": "2026-11-07 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂友人回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=7"
+      },
+      {
+        "date": "2026-11-08 20:00+08:00",
+        "type": "game",
+        "title": "一起来瓦吧~",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=8"
+      }
+    ],
+    "bilibili_url": "1266801256826929153"
+  },
+  {
+    "year": 2026,
+    "week": 44,
+    "events": [
+      {
+        "date": "2026-10-26 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告回！",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=36"
+      },
+      {
+        "date": "2026-10-27 21:46+08:00",
+        "type": "noodles",
+        "title": "好好睡一觉吧",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=37"
+      },
+      {
+        "date": "2026-10-28 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-10-29 20:00+08:00",
+        "type": "watch",
+        "title": "一起看视频吧~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=38"
+      },
+      {
+        "date": "2026-10-30 20:00+08:00",
+        "type": "chat",
+        "title": "周五啦~开开心心聊天吧",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=39"
+      },
+      {
+        "date": "2026-10-30 22:58+08:00",
+        "type": "noodles",
+        "title": "【3d麦】好好睡一觉吧",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=40"
+      },
+      {
+        "date": "2026-10-31 14:58+08:00",
+        "type": "game",
+        "title": "捣蛋鬼先来瓦~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=41"
+      },
+      {
+        "date": "2026-10-31 20:00+08:00",
+        "type": "special",
+        "title": "捣蛋鬼来发糖了~",
+        "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=42"
+      },
+      {
+        "date": "2026-11-01 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】捣蛋鬼来打雀！",
+        "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF"
+      }
+    ],
+    "bilibili_url": "1263511457919664134"
   }
 ]
