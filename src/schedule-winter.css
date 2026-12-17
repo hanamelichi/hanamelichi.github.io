@@ -45,7 +45,7 @@
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, .56);
-  border-radius: 0;
+  border-radius: 12px;
   box-shadow: none;
 }
 .winter-schedule .calendar-toolbar {
@@ -138,7 +138,8 @@
 .winter-schedule .calendar-scroll {
   flex: 1;
   display: flex;
-  border-radius: 0;
+  /* Clip the grid to the inner corners without clipping the settings menu. */
+  border-radius: 0 0 11px 11px;
   scrollbar-color: #8aa7bc #dce8f0;
 }
 .winter-schedule .calendar-grid {
