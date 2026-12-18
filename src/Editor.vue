@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { PhArrowLeft, PhArrowSquareOut, PhCalendarDots, PhCheckCircle, PhCloudArrowUp, PhCloudCheck, PhFolderOpen, PhMagnifyingGlass, PhNotePencil, PhPlus, PhWarningCircle } from '@phosphor-icons/vue'
+import PublishReview from './PublishReview.vue'
+import { scheduleChanges } from './editorChanges'
 import { events } from './data/events'
 import { eventTypeMap } from './data/maps'
 
@@ -14,24 +17,32 @@ const notice = ref('')
 const error = ref('')
 const weeks = ref<Week[]>(published())
 const onlineBase = ref<string | null>(null)
+const movedFrom = ref<Record<string, string | null>>({})
+const preview = ref<{ draft: Week[]; sha: string; changes: ReturnType<typeof scheduleChanges> } | null>(null)
 try {
   const saved = localStorage.getItem(storageKey)
   if (saved) {
     const draft = JSON.parse(saved)
     weeks.value = validate(draft.weeks)
     if (typeof draft.sha === 'string' && /^[a-f0-9]{40}$/.test(draft.sha)) onlineBase.value = draft.sha
+    if (onlineBase.value && draft.movedFrom && typeof draft.movedFrom === 'object') {
+      movedFrom.value = Object.fromEntries(Object.entries(draft.movedFrom).filter(([date, origin]) =>
+        /^\d{4}-\d{2}-\d{2} /.test(date) && (origin === null || typeof origin === 'string' && /^\d{4}-\d{2}-\d{2} /.test(origin)))) as Record<string, string | null>
+    }
   } else {
     const legacy = localStorage.getItem(legacyStorageKey)
     if (legacy) weeks.value = validate(JSON.parse(legacy))
   }
 } catch { notice.value = '无法读取本机草稿，已载入网站数据。'; onlineBase.value = null }
-watch([weeks, onlineBase], () => {
-  try { localStorage.setItem(storageKey, JSON.stringify({ weeks: weeks.value, sha: onlineBase.value })) }
+watch([weeks, onlineBase, movedFrom], () => {
+  try { localStorage.setItem(storageKey, JSON.stringify({ weeks: weeks.value, sha: onlineBase.value, movedFrom: movedFrom.value })) }
   catch { error.value = '浏览器无法保存草稿，请及时导出。' }
 }, { deep: true })
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
 const emptyForm = (date = today) => ({ date, time: '20:00', type: 'game', title: '', rec: '', dynamic: dynamicForDate(date), cancelled: false, reason: '' })
 const form = ref(emptyForm())
+const initialForm = ref(clone(form.value))
+const formDirty = computed(() => JSON.stringify(form.value) !== JSON.stringify(initialForm.value))
 // Refresh only on ISO week changes so unsaved input survives date changes within the same week.
 watch(() => {
   const { year, week } = weekOf(form.value.date)
@@ -51,6 +62,9 @@ const account = ref('')
 const username = ref('')
 const password = ref('')
 const onlineBusy = ref(false)
+const busyText = ref('正在检查登录状态…')
+const reviewButton = ref<HTMLButtonElement>()
+const reviewDialog = ref<InstanceType<typeof PublishReview>>()
 const onlineError = ref('')
 const onlineNotice = ref('')
 async function api(path: string, method = 'GET', data?: unknown): Promise<any> {
@@ -60,9 +74,9 @@ async function api(path: string, method = 'GET', data?: unknown): Promise<any> {
   if (!res.ok) throw new Error(typeof result.error === 'string' ? result.error : 'API 请求失败（' + res.status + '）')
   return result
 }
-async function onlineAction(run: () => Promise<void>) {
+async function onlineAction(run: () => Promise<void>, label = '正在请求服务…') {
   if (onlineBusy.value) return
-  onlineBusy.value = true; onlineError.value = ''; onlineNotice.value = ''
+  busyText.value = label; onlineBusy.value = true; onlineError.value = ''; onlineNotice.value = ''
   try { await run() }
   catch(e) { onlineError.value = e instanceof Error ? e.message : '网络或服务异常，请重试。' }
   finally { onlineBusy.value = false }
@@ -93,19 +107,43 @@ function loadOnline() {
     const result = await api('/api/events')
     if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('无法读取线上版本号。')
     const latest = validate(result.events)
-    weeks.value = clone(latest); onlineBase.value = result.sha; reset()
+    weeks.value = clone(latest); onlineBase.value = result.sha; movedFrom.value = {}; reset()
     onlineNotice.value = '已读取最新线上日程，可以开始编辑。'
+  }, '正在读取最新日程…')
+}
+function closeReview() {
+  preview.value = null
+  nextTick(() => reviewButton.value?.focus())
+}
+
+function publishOnline() {
+  if (!account.value || !onlineBase.value || onlineBusy.value || preview.value) return
+  const sha = onlineBase.value
+  const draft = clone(weeks.value)
+  return onlineAction(async () => {
+    const result = await api('/api/events')
+    if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('无法读取线上版本号，请稍后重试。')
+    const latest = validate(result.events)
+    if (sha !== result.sha) throw Error('线上日程已被更新，本机草稿仍保留。请先导出备份，再读取最新日程并合并修改。')
+    const changes = scheduleChanges(latest, draft, movedFrom.value)
+    // Do not submit when the effective contents are identical.
+    preview.value = { draft, sha, changes }
+  }, '正在对比线上日程与本机草稿…').then(async () => {
+    await nextTick()
+    reviewDialog.value?.open()
   })
 }
-function publishOnline() {
-  if (!account.value || !onlineBase.value || onlineBusy.value) return
-  if (!window.confirm('确认发布当前草稿中的全部 '+count.value+' 条日程？发布后将触发网站自动部署。')) return
+function confirmPublish() {
+  const reviewed = preview.value
+  if (!reviewed || !reviewed.changes.length || !account.value || onlineBusy.value) return
   return onlineAction(async () => {
-    const result = await api('/api/events','PUT',{events:clone(weeks.value),sha:onlineBase.value})
+    const result = await api('/api/events', 'PUT', { events: reviewed.draft, sha: reviewed.sha })
     if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('未取得新版本号，请先备份草稿，再核对线上日程。')
     onlineBase.value = result.sha
-    onlineNotice.value = result.unchanged ? '线上数据与草稿一致，无需重新部署。' : '已提交日程，网站将自动构建部署。'
-  })
+    movedFrom.value = {}
+    onlineNotice.value = result.unchanged ? '线上数据与草稿一致，无需重新部署。' : '日程已提交，网站将自动构建部署。'
+    reviewDialog.value?.dismiss()
+  }, '正在提交日程…')
 }
 function category(type: string) { return (eventTypeMap as Record<string,string>)[type] || type }
 function weekOf(date: string) {
@@ -134,13 +172,13 @@ function nextDate(date: string): string {
   d.setUTCDate(d.getUTCDate() + 1)
   return d.toISOString().slice(0, 10)
 }
-function reset(date = today) { editing.value = null; form.value = emptyForm(date); error.value = '' }
+function reset(date = today) { editing.value = null; form.value = emptyForm(date); initialForm.value = clone(form.value); error.value = '' }
 function edit(wi: number, ei: number) {
   const w = weeks.value[wi], e = w?.events[ei]
   if (!w || !e) return
   editing.value = { week: wi, item: ei }
   form.value = { date: e.date.slice(0,10), time: e.date.slice(11,16), type: e.type, title: e.title, rec: e.rec || '', dynamic: dynamicForDate(e.date.slice(0,10)), cancelled: !!e.cancelled, reason: e.reason || '' }
-  notice.value = ''; error.value = ''
+  initialForm.value = clone(form.value); notice.value = ''; error.value = ''
   document.getElementById('editor-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 function save() {
@@ -167,17 +205,28 @@ function save() {
   if (f.dynamic.trim()) w.bilibili_url = f.dynamic.trim()
   w.events.push(item)
   w.events.sort((a,b)=>a.date.localeCompare(b.date))
+  if (previous && previous.date !== item.date) {
+    const moves = { ...movedFrom.value }
+    const origin = Object.hasOwn(moves, previous.date) ? moves[previous.date] : previous.date
+    delete moves[previous.date]
+    if (origin !== item.date) moves[item.date] = origin
+    movedFrom.value = moves
+  } else if (!previous) {
+    movedFrom.value[item.date] = null
+  }
   weeks.value = draft.filter(w=>w.events.length).sort((a,b)=>b.year-a.year || b.week-a.week)
-  reset(old ? f.date : nextDate(f.date)); notice.value = '已保存到本机草稿。导出并上传 GitHub 后才会更新公开网站。'
+  reset(old ? f.date : nextDate(f.date)); notice.value = '已保存到本机草稿。点击「发布日程」可核对改动并更新公开网站。'
 }
 function remove(wi: number, ei: number) {
   if (!window.confirm('确定删除这条日程吗？')) return
-  const draft = clone(weeks.value); draft[wi]?.events.splice(ei,1)
+  const draft = clone(weeks.value)
+  const removed = draft[wi]?.events.splice(ei,1)[0]
+  if (removed) delete movedFrom.value[removed.date]
   weeks.value = draft.filter(w=>w.events.length); reset(); notice.value = '已删除草稿中的日程。'
 }
 function restore() {
   if (!window.confirm('放弃本机草稿，重新载入当前网站数据？')) return
-  weeks.value = published(); onlineBase.value = null; reset(); notice.value = '已重新载入网站数据。'
+  weeks.value = published(); onlineBase.value = null; movedFrom.value = {}; reset(); notice.value = '已重新载入网站数据。'
 }
 function source() {
   return 'import type { eventTypeMap } from "./maps"\n\nexport type EventType = keyof typeof eventTypeMap\nexport interface EventItem {\n  date: string\n  type: EventType\n  title: string\n  rec?: string\n  cancelled?: boolean\n  reason?: string\n  fans_rec?: boolean\n  rawg?: string\n  steam?: number\n  bangumi?: number\n  [key: string]: unknown\n}\nexport interface WeekItem { year: number; week: number; bilibili_url?: string; events: EventItem[]; [key: string]: unknown }\n\nexport const events: WeekItem[] = ' + JSON.stringify(weeks.value,null,2) + '\n'
@@ -231,8 +280,9 @@ async function importFile(ev: Event) {
       if (!found) throw Error('未找到 events 数组。')
     }
     const imported=validate(value)
+    if (onlineBusy.value || preview.value) throw Error('正在处理发布或读取请求，请稍后重新导入。')
     if (!window.confirm('导入将替换当前草稿，是否继续？')) return
-    weeks.value=clone(imported); reset(); notice.value='导入成功，共 '+count.value+' 条日程。'
+    weeks.value=clone(imported); movedFrom.value = {}; reset(); notice.value='导入成功，共 '+count.value+' 条日程。'
   } catch(e) { error.value=e instanceof Error ? e.message : '导入失败。' }
   finally { input.value='' }
 }
@@ -240,42 +290,103 @@ async function importFile(ev: Event) {
 
 <template>
   <main class="editor">
-    <header class="editor-header"><div><a href="/schedule/">← 返回日程</a><h1>Schedule Editor</h1><p>日程管理 · 本机草稿</p></div><a class="button" href="https://github.com/hanamelichi/hanamelichi.github.io/upload/main/src/data" target="_blank" rel="noopener">上传至 GitHub ↗</a></header>
-    <section class="panel online-panel"><h2>在线日程管理</h2>
-      <p class="hint">管理员登录后可直接发布日程，无需 GitHub 账号。本机编辑与导出功能不受登录影响。</p>
-      <form v-if="!account" @submit.prevent="login"><div class="fields"><label>账号<input v-model="username" autocomplete="username" required :disabled="onlineBusy"></label><label>密码<input v-model="password" type="password" autocomplete="current-password" required :disabled="onlineBusy"></label></div><div class="actions"><button class="primary" type="submit" :disabled="onlineBusy">登录</button></div></form>
-      <template v-else><p>已登录：{{account}} · {{onlineBase ? '草稿已关联线上版本' : '请先读取线上日程'}}</p><div class="actions"><button @click="loadOnline" :disabled="onlineBusy">读取最新日程</button><button class="primary" @click="publishOnline" :disabled="onlineBusy || !onlineBase">发布日程</button><button @click="logout" :disabled="onlineBusy">退出登录</button></div></template>
-      <p v-if="onlineBusy" class="small" role="status">正在请求服务…</p><p v-if="onlineNotice" class="notice" role="status">{{onlineNotice}}</p><p v-if="onlineError" class="error" role="alert">{{onlineError}}</p>
-    </section>
-    <fieldset class="local-editor" :disabled="onlineBusy"><p class="hint">修改先保存在本机草稿；登录后可点击「发布日程」，也可以下载 events.tsx 手动上传 GitHub。读取线上数据前请备份未发布修改。请只上传你有权发布的数据。</p>
-    <div class="actions"><label class="button">导入 TSX / JSON<input type="file" accept=".tsx,.ts,.json" hidden @change="importFile"></label><button @click="download('tsx')">下载 events.tsx</button><button @click="download('json')">导出 JSON</button><button @click="copySource">复制源码</button><button @click="restore">恢复网站数据</button></div>
-    <p v-if="notice" class="notice" role="status">{{notice}}</p><p v-if="error" class="error" role="alert">{{error}}</p>
-    <section id="editor-form" class="panel"><h2>{{editing ? '修改日程' : '新增日程'}}</h2>
-      <form @submit.prevent="save">
-        <div class="fields">
-          <label>日期<input v-model="form.date" type="date" required></label>
-          <label>时间<input v-model="form.time" type="time" required></label>
-          <label>直播类型<select v-model="form.type"><option v-for="t in categories" :key="t" :value="t">{{category(t)}}</option></select></label>
-          <label>标题<input v-model="form.title" placeholder="请输入日程标题"></label>
-          <label>当周哔哩哔哩动态 ID（选填）<input v-model="form.dynamic" inputmode="numeric" placeholder="当周无 ID 时可填写数字"><span v-if="storedDynamic" class="small">已自动读取当周动态 ID，修改后保存将更新整周。</span><span v-else class="small">当周尚未设置动态 ID。</span></label>
-          <label>录播链接（选填）<input v-model="form.rec" type="url" placeholder="https://..."></label>
+    <header class="editor-header">
+      <a class="back-link" href="/schedule/"><PhArrowLeft /> 返回日程</a>
+      <div class="heading-row">
+        <div><h1>日程编辑器</h1><p>管理花芽荔枝的直播日程</p></div>
+        <div class="draft-indicator"><PhNotePencil :size="18" /> 本机草稿 <strong>{{ count }}</strong> 条</div>
+      </div>
+    </header>
+
+    <section class="panel online-panel" aria-labelledby="online-heading">
+      <div class="section-heading">
+        <h2 id="online-heading"><PhCloudCheck /> 在线日程管理</h2>
+        <span v-if="account" class="account"><PhCheckCircle /> {{ account }} 已登录</span>
+      </div>
+      <template v-if="!account">
+        <p class="description">登录后即可直接发布日程，无需 GitHub 账号。未登录时也可以编辑和导出草稿。</p>
+        <form class="login-form" @submit.prevent="login">
+          <label>账号<input v-model="username" autocomplete="username" required :disabled="onlineBusy"></label>
+          <label>密码<input v-model="password" type="password" autocomplete="current-password" required :disabled="onlineBusy"></label>
+          <button class="primary" type="submit" :disabled="onlineBusy">登录</button>
+        </form>
+      </template>
+      <template v-else>
+        <p class="description">{{ onlineBase ? '草稿已关联线上版本。发布前会显示具体改动，供你确认。' : '请先读取最新日程，建立线上版本关联。' }}</p>
+        <div class="actions online-actions">
+          <button type="button" @click="loadOnline" :disabled="onlineBusy">读取最新日程</button>
+          <button ref="reviewButton" class="primary" type="button" @click="publishOnline" :disabled="onlineBusy || !onlineBase"><PhCloudArrowUp /> 发布日程</button>
+          <button class="text-button logout" type="button" @click="logout" :disabled="onlineBusy">退出登录</button>
         </div>
-        <p class="small">新增日程使用 GMT+8，编辑已有日程保留其时区。新增成功后日期自动顺延一天。动态 ID 属于整周，选择日期后自动读取；留空保留已有 ID，填写新 ID 时更新整周。</p>
-        <label class="check"><input v-model="form.cancelled" type="checkbox"> 已取消</label>
-        <label v-if="form.cancelled">取消原因<input v-model="form.reason"></label>
-        <div class="actions"><button class="primary" type="submit">{{editing ? '保存修改' : '新增日程'}}</button><button type="button" @click="reset()">清空 / 取消编辑</button></div>
-      </form>
+        <p class="helper warning"><PhWarningCircle /> 读取线上日程会覆盖本机草稿，请先备份未发布的修改。</p>
+      </template>
+      <p v-if="onlineBusy" class="feedback pending" role="status">{{ busyText }}</p>
+      <p v-if="onlineNotice" class="feedback success" role="status"><PhCheckCircle /> {{ onlineNotice }}</p>
+      <p v-if="onlineError && !preview" class="feedback failure" role="alert"><PhWarningCircle /> {{ onlineError }}</p>
     </section>
-    <section class="panel"><div class="list-head"><h2>日程列表 · {{count}} 条</h2><input v-model="query" placeholder="搜索日期、标题、类型"><input v-model="filterMonth" type="month"><button @click="filterMonth=''">全部月份</button></div>
-      <div class="table-wrap"><table><thead><tr><th>日期 / 时间</th><th>类型</th><th>标题</th><th>操作</th></tr></thead><tbody>
-        <tr v-for="r in records" :key="r.wi+'-'+r.ei"><td>{{r.e.date.slice(0,16)}}</td><td>{{category(r.e.type)}}</td><td>{{r.e.title || category(r.e.type)}} <small v-if="r.e.cancelled">（已取消）</small></td><td><button @click="edit(r.wi,r.ei)">编辑</button> <button class="danger" @click="remove(r.wi,r.ei)">删除</button></td></tr>
-        <tr v-if="!records.length"><td colspan="4">没有符合条件的日程。</td></tr>
-      </tbody></table></div>
-    </section>
+
+    <fieldset class="local-editor" :disabled="onlineBusy || !!preview">
+      <section id="editor-form" class="panel">
+        <div class="section-heading">
+          <h2><PhNotePencil /> {{ editing ? '修改日程' : '新增日程' }}</h2>
+          <span class="helper">北京时间 GMT+8</span>
+        </div>
+        <form @submit.prevent="save">
+          <div class="fields">
+            <div class="field"><label for="event-date">日期</label><input id="event-date" aria-describedby="date-hint" v-model="form.date" type="date" required><p class="helper" id="date-hint">新增后自动跳到下一天。</p></div>
+            <div class="field"><label for="event-time">时间</label><input id="event-time" aria-describedby="time-hint" v-model="form.time" type="time" required><p class="helper" id="time-hint">编辑已有日程时保留原时区。</p></div>
+            <div class="field"><label for="event-type">直播类型</label><select id="event-type" v-model="form.type"><option v-for="t in categories" :key="t" :value="t">{{ category(t) }}</option></select></div>
+            <div class="field"><label for="event-title">标题</label><input id="event-title" v-model="form.title" placeholder="请输入日程标题"></div>
+            <div class="field"><label for="event-dynamic">当周哔哩哔哩动态 ID <span class="optional">选填</span></label><input id="event-dynamic" v-model="form.dynamic" inputmode="numeric" placeholder="输入数字 ID" aria-describedby="dynamic-hint"><p id="dynamic-hint" class="helper"><strong>{{ storedDynamic ? '已自动带出当周 ID。' : '当周尚未设置 ID。' }}</strong> 留空保留已有 ID，填写新 ID 将更新整周。</p></div>
+            <div class="field"><label for="event-rec">录播链接 <span class="optional">选填</span></label><input id="event-rec" v-model="form.rec" type="url" placeholder="https://..." aria-describedby="rec-hint"><p id="rec-hint" class="helper">填写完整的 HTTP 或 HTTPS 链接。</p></div>
+          </div>
+          <div class="cancel-fields">
+            <label class="check"><input v-model="form.cancelled" type="checkbox"> 标记为已取消</label>
+            <div v-if="form.cancelled" class="field"><label for="cancel-reason">取消原因 <span class="optional">选填</span></label><input id="cancel-reason" v-model="form.reason"></div>
+          </div>
+          <div class="form-footer">
+            <div class="actions"><button class="primary" type="submit"><component :is="editing ? PhCheckCircle : PhPlus" /> {{ editing ? '保存修改' : '新增日程' }}</button><button type="button" @click="reset()">清空 / 取消编辑</button></div>
+            <p class="helper">先保存至本机草稿，确认发布后更新网站。</p>
+          </div>
+          <p v-if="notice" class="feedback success" role="status"><PhCheckCircle /> {{ notice }}</p>
+          <p v-if="error" class="feedback failure" role="alert"><PhWarningCircle /> {{ error }}</p>
+        </form>
+      </section>
+
+      <details class="panel file-panel">
+        <summary><PhFolderOpen /> 草稿备份与文件工具 <span>导入、导出与手动上传</span></summary>
+        <p class="description">需要离线备份、恢复网站数据或手动上传时，使用下方工具。请只上传你有权发布的数据。</p>
+        <div class="actions">
+          <label class="button file-button">导入 TSX / JSON<input type="file" accept=".tsx,.ts,.json" @change="importFile"></label>
+          <button @click="download('tsx')">下载 events.tsx</button>
+          <button @click="download('json')">导出 JSON</button>
+          <button @click="copySource">复制源码</button>
+          <button class="danger" @click="restore">恢复网站数据</button>
+          <a class="button" href="https://github.com/hanamelichi/hanamelichi.github.io/upload/main/src/data" target="_blank" rel="noopener">上传至 GitHub <PhArrowSquareOut /></a>
+        </div>
+        <p v-if="notice" class="feedback success">{{ notice }}</p>
+        <p v-if="error" class="feedback failure">{{ error }}</p>
+      </details>
+
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="section-heading"><h2 id="list-heading"><PhCalendarDots /> 日程列表 <span class="count">{{ count }} 条</span></h2></div>
+        <div class="filter-row">
+          <div class="search-field"><PhMagnifyingGlass /><input v-model="query" type="search" aria-label="搜索日程" placeholder="搜索日期、标题、类型"></div>
+          <input v-model="filterMonth" type="month" aria-label="筛选月份">
+          <button @click="filterMonth=''">全部月份</button>
+          <span class="helper result-count">显示 {{ records.length }} 条</span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="日程列表">
+          <table><thead><tr><th>日期 / 时间</th><th>类型</th><th>标题</th><th>操作</th></tr></thead><tbody>
+            <tr v-for="r in records" :key="r.wi+'-'+r.ei"><td class="event-date">{{ r.e.date.slice(0,16) }}</td><td class="event-category">{{ category(r.e.type) }}</td><td class="event-name">{{ r.e.title || category(r.e.type) }} <small v-if="r.e.cancelled" class="cancelled-label">已取消</small></td><td class="row-actions"><button :aria-label="'编辑 '+(r.e.title || category(r.e.type))+' '+r.e.date.slice(0,16)" @click="edit(r.wi,r.ei)">编辑</button><button class="danger" :aria-label="'删除 '+(r.e.title || category(r.e.type))+' '+r.e.date.slice(0,16)" @click="remove(r.wi,r.ei)">删除</button></td></tr>
+            <tr v-if="!records.length"><td colspan="4" class="empty-list">没有符合条件的日程。可以清除搜索或月份筛选。</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
     </fieldset>
+    <PublishReview v-if="preview" ref="reviewDialog" :changes="preview.changes" :total="preview.draft.reduce((n,w) => n+w.events.length,0)" :busy="onlineBusy" :error="onlineError" :form-dirty="formDirty" :signed-in="!!account" @close="closeReview" @confirm="confirmPublish" />
   </main>
 </template>
-<style scoped>
-.local-editor{border:0;padding:0;margin:0;min-width:0}.online-panel button:disabled,.local-editor:disabled button{opacity:.55;cursor:not-allowed}.online-panel .actions{margin-top:16px}
-.editor{max-width:1080px;margin:auto;padding:28px 20px 60px;color:#d3d9ce}.editor-header,.list-head,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.editor-header{justify-content:space-between}.editor-header h1{margin:10px 0 0;font-size:34px}.editor-header p,.small,.hint{color:#a2afa0;font-size:13px}.hint{line-height:1.7}.panel{border:1px solid #a6b5a133;border-radius:10px;background:#26332a;padding:20px;margin:18px 0}.panel h2{font-size:19px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.editor label:not(.button){display:grid;gap:6px;font-size:13px;color:#bbc8b8}.editor input:not([type=checkbox]),.editor select{min-width:0;width:100%;padding:10px;border:1px solid #697c6b;border-radius:6px;background:#19251d;color:#e1eadf}.editor button,.button{border:1px solid #627461;border-radius:6px;background:#324337;color:#dce8d9;padding:9px 12px;text-decoration:none;font-size:13px;cursor:pointer}.editor button:hover,.button:hover{background:#435748}.editor .primary{background:#90c6a1;color:#13281a;font-weight:700}.editor .danger{color:#f4a9a9}.editor .check{display:flex!important;align-items:center;margin:14px 0}.editor form .actions{margin-top:16px}.list-head h2{margin:0;margin-right:auto}.list-head input:not([type=checkbox]){width:auto;max-width:100%}.table-wrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{padding:10px;text-align:left;border-bottom:1px solid #a6b5a124}td:last-child{white-space:nowrap}th{color:#a2afa0;font-weight:500}.notice{color:#a6dfb3}.error{color:#ffb3b3}.editor-header a{color:#c7d8c3}@media(max-width:650px){.fields{grid-template-columns:1fr}.editor{padding:16px 10px}.panel{padding:14px}}
-</style>
+
+<style src="./editor.css" scoped></style>
