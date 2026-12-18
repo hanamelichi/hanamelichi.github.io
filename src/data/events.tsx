@@ -42,7 +42,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-17 20:00+08:00",
         "type": "watch",
-        "title": "一起看视频吧"
+        "title": "一起看视频吧",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=18"
       },
       {
         "date": "2026-12-17 23:00+08:00",
