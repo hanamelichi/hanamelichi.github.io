@@ -53,7 +53,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-18 20:00+08:00",
         "type": "chat",
-        "title": "杂谈"
+        "title": "安心杂谈"
       },
       {
         "date": "2026-12-19 20:00+08:00",
