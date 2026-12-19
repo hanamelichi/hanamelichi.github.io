@@ -1332,6 +1332,78 @@ export const events: WeekItem[] = [
         "type": "noodles",
         "title": "【3D麦】自用、清爽的煮面",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=34"
+      },
+      {
+        "date": "2026-07-20 20:00+08:00",
+        "type": "chat",
+        "title": "祷告回！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=35"
+      },
+      {
+        "date": "2026-07-21 20:41+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=36"
+      },
+      {
+        "date": "2026-07-22 13:00+08:00",
+        "type": "noodles",
+        "title": "【3D麦】自用、清爽的煮面",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=37"
+      },
+      {
+        "date": "2026-07-22 20:00+08:00",
+        "type": "chat",
+        "title": "好感度upup的一晚！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=38"
+      },
+      {
+        "date": "2026-07-23 20:00+08:00",
+        "type": "rest",
+        "title": "定休",
+        "cancelled": true
+      },
+      {
+        "date": "2026-07-23 23:12+08:00",
+        "type": "noodles",
+        "title": "助眠text突击",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=39"
+      },
+      {
+        "date": "2026-07-24 13:00+08:00",
+        "type": "noodles",
+        "title": "【3D麦】自用、清爽的煮面",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=40"
+      },
+      {
+        "date": "2026-07-24 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=41"
+      },
+      {
+        "date": "2026-07-25 13:00+08:00",
+        "type": "game",
+        "title": "【瓦】情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=42"
+      },
+      {
+        "date": "2026-07-25 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】吃4就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=43"
+      },
+      {
+        "date": "2026-07-26 12:47+08:00",
+        "type": "noodles",
+        "title": "【3D麦】自用、清爽的煮面",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=44"
+      },
+      {
+        "date": "2026-07-26 20:19+08:00",
+        "type": "game",
+        "title": "【瓦】水友回！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=45"
       }
     ],
     "bilibili_url": "1283485216185253912"
