@@ -1257,7 +1257,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-07-27 20:29+08:00",
-        "type": "chat",
+        "type": "prayer",
         "title": "情绪稳定温柔可爱",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=47"
       },
@@ -1292,7 +1292,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-07-31 20:00+08:00",
-        "type": "prayer",
+        "type": "chat",
         "title": "情绪稳定温柔可爱",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=52"
       },
@@ -1335,7 +1335,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-07-20 20:00+08:00",
-        "type": "chat",
+        "type": "prayer",
         "title": "祷告回！",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=35"
       },
@@ -1426,7 +1426,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-07-13 21:37+08:00",
-        "type": "chat",
+        "type": "prayer",
         "title": "小小的祷告一会~",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=20"
       },
