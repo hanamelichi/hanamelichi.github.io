@@ -1250,7 +1250,7 @@ export const events: WeekItem[] = [
     "events": [
       {
         "date": "2026-07-27 19:04+08:00",
-        "type": "special",
+        "type": "fitness",
         "title": "跑步！",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=46"
       },
@@ -1321,5 +1321,18 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1283476725029666819"
+  },
+  {
+    "year": 2026,
+    "week": 30,
+    "events": [
+      {
+        "date": "2026-07-20 13:00+08:00",
+        "type": "noodles",
+        "title": "【3D麦】自用、清爽的煮面",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=34"
+      }
+    ],
+    "bilibili_url": "1283485216185253912"
   }
 ]
