@@ -39,7 +39,7 @@ watch([weeks, onlineBase, movedFrom], () => {
   catch { error.value = '浏览器无法保存草稿，请及时导出。' }
 }, { deep: true })
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
-const emptyForm = (date = today) => ({ date, time: '20:00', type: 'game', title: '', rec: '', dynamic: dynamicForDate(date), cancelled: false, reason: '' })
+const emptyForm = (date = today) => ({ date, time: '20:00', type: 'chat', title: '', rec: '', dynamic: dynamicForDate(date), cancelled: false, reason: '' })
 const form = ref(emptyForm())
 const initialForm = ref(clone(form.value))
 const formDirty = computed(() => JSON.stringify(form.value) !== JSON.stringify(initialForm.value))
