@@ -1705,7 +1705,7 @@ export const events: WeekItem[] = [
     "events": [
       {
         "date": "2026-06-15 20:03+08:00",
-        "type": "chat",
+        "type": "prayer",
         "title": "开祷！聆听你的心声"
       },
       {
