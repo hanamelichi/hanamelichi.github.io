@@ -1169,5 +1169,79 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1283436799057723410"
+  },
+  {
+    "year": 2026,
+    "week": 32,
+    "events": [
+      {
+        "date": "2026-08-03 08:44+08:00",
+        "type": "game",
+        "title": "【有车位】早起打瓦之人",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=5"
+      },
+      {
+        "date": "2026-08-03 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告祷告",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=6"
+      },
+      {
+        "date": "2026-08-04 13:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】自用清爽煮面~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=7"
+      },
+      {
+        "date": "2026-08-04 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=8"
+      },
+      {
+        "date": "2026-08-05 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-08-06 20:26+08:00",
+        "type": "game",
+        "title": "一起看【烟火】吧~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=9"
+      },
+      {
+        "date": "2026-08-07 13:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】自用清爽煮面~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=10",
+        "cancelled": true,
+        "reason": "因环境嘈杂改到晚上"
+      },
+      {
+        "date": "2026-08-07 20:54+08:00",
+        "type": "chat",
+        "title": "(杂谈+煮面)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=11"
+      },
+      {
+        "date": "2026-08-08 08:58+08:00",
+        "type": "game",
+        "title": "【有车位】早起打瓦之人",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=13"
+      },
+      {
+        "date": "2026-08-08 20:02+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=14"
+      },
+      {
+        "date": "2026-08-09 20:01+08:00",
+        "type": "game",
+        "title": "【水友回】瓦学妹来了！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=15"
+      }
+    ],
+    "bilibili_url": "1283468083546030084"
   }
 ]
