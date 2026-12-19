@@ -60,7 +60,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-19 20:00+08:00",
         "type": "game",
-        "title": "雀魂水友回"
+        "title": "【雀魂友人局】吃四就汪汪汪】"
       },
       {
         "date": "2026-12-20 20:00+08:00",
