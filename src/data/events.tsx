@@ -1036,5 +1036,65 @@ export const events: WeekItem[] = [
         "title": "【瓦水友回】瓦学妹出现"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 34,
+    "events": [
+      {
+        "date": "2026-08-17 20:00+08:00",
+        "type": "prayer",
+        "title": "来向猫猫祷告吧！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=25"
+      },
+      {
+        "date": "2026-08-18 20:00+08:00",
+        "type": "rest",
+        "title": ""
+      },
+      {
+        "date": "2026-08-19 20:00+08:00",
+        "type": "chat",
+        "title": "过个晕乎乎轻飘飘的七夕吧",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=26"
+      },
+      {
+        "date": "2026-08-19 22:52+08:00",
+        "type": "noodles",
+        "title": "【3d麦】晕乎乎、轻飘飘、好觉",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=27"
+      },
+      {
+        "date": "2026-08-20 20:00+08:00",
+        "type": "game",
+        "title": "玩【锈湖：湖之仆人】",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=28"
+      },
+      {
+        "date": "2026-08-21 19:30+08:00",
+        "type": "game",
+        "title": "玩【锈湖：湖之仆人】",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=29"
+      },
+      {
+        "date": "2026-08-21 22:14+08:00",
+        "type": "noodles",
+        "title": "【3d麦】辛苦啦，来好好休息吧",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=30"
+      },
+      {
+        "date": "2026-08-22 19:24+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=31"
+      },
+      {
+        "date": "2026-08-23 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=32"
+      }
+    ],
+    "bilibili_url": "1237454947899932678"
   }
 ]
