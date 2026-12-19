@@ -1644,5 +1644,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=4"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 26,
+    "events": [
+      {
+        "date": "2026-06-22 20:00+08:00",
+        "type": "prayer",
+        "title": "来祷告吧~",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=24"
+      },
+      {
+        "date": "2026-06-23 20:30+08:00",
+        "type": "chat",
+        "title": "在魔王城说晚安~",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=25"
+      },
+      {
+        "date": "2026-06-24 20:00+08:00",
+        "type": "rest",
+        "title": "定休",
+        "cancelled": true
+      },
+      {
+        "date": "2026-06-24 23:10+08:00",
+        "type": "bed",
+        "title": "在被窝说晚安~",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=26"
+      },
+      {
+        "date": "2026-06-25 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=27"
+      },
+      {
+        "date": "2026-06-26 19:53+08:00",
+        "type": "chat",
+        "title": "猫咪不语，只啊啊啊",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=28"
+      },
+      {
+        "date": "2026-06-27 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】观众参与回，吃四汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=29"
+      },
+      {
+        "date": "2026-06-28 20:49+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=30"
+      }
+    ]
   }
 ]
