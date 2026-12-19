@@ -1243,5 +1243,83 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1283468083546030084"
+  },
+  {
+    "year": 2026,
+    "week": 31,
+    "events": [
+      {
+        "date": "2026-07-27 19:04+08:00",
+        "type": "special",
+        "title": "跑步！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=46"
+      },
+      {
+        "date": "2026-07-27 20:29+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=47"
+      },
+      {
+        "date": "2026-07-28 12:58+08:00",
+        "type": "noodles",
+        "title": "【3d麦】今日轻语吃播",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=48"
+      },
+      {
+        "date": "2026-07-28 19:55+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=49"
+      },
+      {
+        "date": "2026-07-29 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-07-30 20:30+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=50"
+      },
+      {
+        "date": "2026-07-31 13:00+08:00",
+        "type": "noodles",
+        "title": "【3d麦】治愈煮面zzz",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=51"
+      },
+      {
+        "date": "2026-07-31 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=52"
+      },
+      {
+        "date": "2026-08-01 15:01+08:00",
+        "type": "game",
+        "title": "周末就要瓦！！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm"
+      },
+      {
+        "date": "2026-08-01 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=2"
+      },
+      {
+        "date": "2026-08-02 14:07+08:00",
+        "type": "game",
+        "title": "周末就要瓦！！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=3"
+      },
+      {
+        "date": "2026-08-02 20:28+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=4"
+      }
+    ],
+    "bilibili_url": "1283476725029666819"
   }
 ]
