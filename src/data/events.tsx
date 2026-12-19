@@ -1280,7 +1280,7 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-07-30 20:30+08:00",
-        "type": "chat",
+        "type": "watch",
         "title": "情绪稳定温柔可爱",
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=50"
       },
@@ -1407,5 +1407,101 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1283485216185253912"
+  },
+  {
+    "year": 2026,
+    "week": 29,
+    "events": [
+      {
+        "date": "2026-07-13 12:28+08:00",
+        "type": "noodles",
+        "title": "【3D麦】苦练煮面技术，然后自用",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=18"
+      },
+      {
+        "date": "2026-07-13 20:11+08:00",
+        "type": "fitness",
+        "title": "跑步",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=19"
+      },
+      {
+        "date": "2026-07-13 21:37+08:00",
+        "type": "chat",
+        "title": "小小的祷告一会~",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=20"
+      },
+      {
+        "date": "2026-07-14 12:42+08:00",
+        "type": "noodles",
+        "title": "【3D麦】苦练煮面技术，然后自用",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=22"
+      },
+      {
+        "date": "2026-07-14 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=23"
+      },
+      {
+        "date": "2026-07-15 18:51+08:00",
+        "type": "fitness",
+        "title": "在家运动会",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=24"
+      },
+      {
+        "date": "2026-07-15 21:55+08:00",
+        "type": "game",
+        "title": "【瓦】情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=25"
+      },
+      {
+        "date": "2026-07-16 12:40+08:00",
+        "type": "noodles",
+        "title": "【3D麦】苦练煮面技术，然后自用",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=26"
+      },
+      {
+        "date": "2026-07-16 20:00+08:00",
+        "type": "watch",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=27"
+      },
+      {
+        "date": "2026-07-17 19:38+08:00",
+        "type": "fitness",
+        "title": "跑步！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=28"
+      },
+      {
+        "date": "2026-07-17 21:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=29"
+      },
+      {
+        "date": "2026-07-18 12:47+08:00",
+        "type": "noodles",
+        "title": "【3D麦】苦练煮面技术，然后自用",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=30"
+      },
+      {
+        "date": "2026-07-18 15:50+08:00",
+        "type": "game",
+        "title": "【瓦】我真是直播圣体吧！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=31"
+      },
+      {
+        "date": "2026-07-18 19:58+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=32"
+      },
+      {
+        "date": "2026-07-19 19:53+08:00",
+        "type": "game",
+        "title": "变色龙躲猫猫！",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=33"
+      }
+    ]
   }
 ]
