@@ -48,7 +48,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-17 23:00+08:00",
         "type": "noodles",
-        "title": "【3d麦】雨夜的煮煮。。"
+        "title": "【3d麦】雨夜的煮煮。。",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=19"
       },
       {
         "date": "2026-12-18 20:00+08:00",
