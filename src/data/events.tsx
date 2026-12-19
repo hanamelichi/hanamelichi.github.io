@@ -1597,5 +1597,52 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=17"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 27,
+    "events": [
+      {
+        "date": "2026-06-29 20:00+08:00",
+        "type": "prayer",
+        "title": "虚虚的 小祷一会！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=31"
+      },
+      {
+        "date": "2026-06-30 20:00+08:00",
+        "type": "game",
+        "title": "(杂谈+主播女孩+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=32"
+      },
+      {
+        "date": "2026-07-01 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-07-02 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+主播女孩)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms"
+      },
+      {
+        "date": "2026-07-03 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=2"
+      },
+      {
+        "date": "2026-07-04 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】观众参与回，吃四汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=3"
+      },
+      {
+        "date": "2026-07-05 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1tYTn6dEms/?p=4"
+      }
+    ]
   }
 ]
