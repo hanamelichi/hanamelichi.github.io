@@ -1698,5 +1698,64 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=30"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 25,
+    "events": [
+      {
+        "date": "2026-06-15 20:03+08:00",
+        "type": "chat",
+        "title": "开祷！聆听你的心声"
+      },
+      {
+        "date": "2026-06-16 15:33+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=15"
+      },
+      {
+        "date": "2026-06-16 21:57+08:00",
+        "type": "chat",
+        "title": "睡前读物喵~",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=16"
+      },
+      {
+        "date": "2026-06-17 20:07+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=17"
+      },
+      {
+        "date": "2026-06-18 19:20+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=18"
+      },
+      {
+        "date": "2026-06-19 14:09+08:00",
+        "type": "chat",
+        "title": "是魔王不是魔丸！！！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=19"
+      },
+      {
+        "date": "2026-06-19 20:06+08:00",
+        "type": "chat",
+        "title": "是魔王不是魔丸！！！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=20"
+      },
+      {
+        "date": "2026-06-20 20:01+08:00",
+        "type": "game",
+        "title": "【雀魂】观众参与回，吃四汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=22"
+      },
+      {
+        "date": "2026-06-21 20:00+08:00",
+        "type": "chat",
+        "title": "是魔王不是魔丸！！！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=23"
+      }
+    ]
   }
 ]
