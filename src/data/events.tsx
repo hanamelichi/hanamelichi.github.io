@@ -303,7 +303,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-11-22 23:00+08:00",
         "type": "noodles",
-        "title": "“荔枝老师带过最差的一届”",
+        "title": "【3dio】萌萌的安心煮煮",
         "rec": "https://www.bilibili.com/video/BV1NPxb6WEzF/?p=23"
       }
     ],
@@ -1021,7 +1021,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-08-28 22:40+08:00",
         "type": "noodles",
-        "title": "(煮面)bilibili主播的直播间",
+        "title": "【3d麦】今晚耳朵归我了",
         "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=39"
       },
       {
@@ -1096,5 +1096,78 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1237454947899932678"
+  },
+  {
+    "year": 2026,
+    "week": 33,
+    "events": [
+      {
+        "date": "2026-08-10 20:00+08:00",
+        "type": "prayer",
+        "title": "小祷一会~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=16"
+      },
+      {
+        "date": "2026-08-11 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定治愈可爱",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=17"
+      },
+      {
+        "date": "2026-08-11 23:05+08:00",
+        "type": "noodles",
+        "title": "【3d麦】prprpr煮面开吃",
+        "rec": "https://www.bilibili.com/video/BV1mmgL6QEyu"
+      },
+      {
+        "date": "2026-08-12 20:00+08:00",
+        "type": "rest",
+        "title": "定休也许被窝回",
+        "cancelled": true
+      },
+      {
+        "date": "2026-08-12 23:43+08:00",
+        "type": "bed",
+        "title": "被窝被窝回",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=18"
+      },
+      {
+        "date": "2026-08-13 20:00+08:00",
+        "type": "watch",
+        "title": "【鉴赏回】今天又有什么美味？",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=19"
+      },
+      {
+        "date": "2026-08-14 14:44+08:00",
+        "type": "game",
+        "title": "俯冲黑铁！",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=20"
+      },
+      {
+        "date": "2026-08-14 20:00+08:00",
+        "type": "game",
+        "title": "【雀杂】打打雀魂的比赛~",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=21"
+      },
+      {
+        "date": "2026-08-15 00:11+08:00",
+        "type": "noodles",
+        "title": "【3d麦】小煮一会",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=22"
+      },
+      {
+        "date": "2026-08-15 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=23"
+      },
+      {
+        "date": "2026-08-16 20:00+08:00",
+        "type": "game",
+        "title": "【瓦水友回】啊呜啊呜啊呜",
+        "rec": "https://www.bilibili.com/video/BV1QZ3X6YEEm/?p=24"
+      }
+    ],
+    "bilibili_url": "1283436799057723410"
   }
 ]
