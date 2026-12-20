@@ -63,6 +63,11 @@ export const events: WeekItem[] = [
         "title": "【雀魂友人局】吃四就汪汪汪】"
       },
       {
+        "date": "2026-12-20 15:35+08:00",
+        "type": "chat",
+        "title": "萌萌工作音"
+      },
+      {
         "date": "2026-12-20 20:00+08:00",
         "type": "game",
         "title": "瓦の水友回"
