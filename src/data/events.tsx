@@ -66,12 +66,14 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-20 15:35+08:00",
         "type": "chat",
-        "title": "萌萌工作音"
+        "title": "萌萌工作音",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=22"
       },
       {
         "date": "2026-12-20 19:30+08:00",
         "type": "game",
-        "title": "【瓦水友回】小心！瓦荔出没"
+        "title": "【瓦水友回】小心！瓦荔出没",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=23"
       }
     ],
     "bilibili_url": "1281690242008481793"
