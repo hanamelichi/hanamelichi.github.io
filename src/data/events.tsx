@@ -69,9 +69,9 @@ export const events: WeekItem[] = [
         "title": "萌萌工作音"
       },
       {
-        "date": "2026-12-20 20:00+08:00",
+        "date": "2026-12-20 19:30+08:00",
         "type": "game",
-        "title": "瓦の水友回"
+        "title": "【瓦水友回】小心！瓦荔出没"
       }
     ],
     "bilibili_url": "1281690242008481793"
