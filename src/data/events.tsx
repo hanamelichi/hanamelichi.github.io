@@ -582,7 +582,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-10-16 20:00+08:00",
         "type": "game",
-        "title": "一起打雀吧~",
+        "title": "(雀魂)一起打雀吧~",
         "rec": "https://www.bilibili.com/video/BV117ak6CE1m/?p=24"
       },
       {
