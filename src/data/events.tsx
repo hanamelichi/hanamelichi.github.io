@@ -1763,5 +1763,112 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=23"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 24,
+    "events": [
+      {
+        "date": "2026-06-08 20:00+08:00",
+        "type": "prayer",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=9"
+      },
+      {
+        "date": "2026-06-09 20:09+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)高考结束来开播！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=10"
+      },
+      {
+        "date": "2026-06-10 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-06-11 20:00+08:00",
+        "type": "watch",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=11"
+      },
+      {
+        "date": "2026-06-12 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=12"
+      },
+      {
+        "date": "2026-06-13 19:36+08:00",
+        "type": "game",
+        "title": "(雀魂)先dd一会",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=13"
+      },
+      {
+        "date": "2026-06-14 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=14"
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "week": 23,
+    "events": [
+      {
+        "date": "2026-06-01 20:00+08:00",
+        "type": "chat",
+        "title": "小小荔和你一起过儿童节！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK"
+      },
+      {
+        "date": "2026-06-02 23:03+08:00",
+        "type": "bed",
+        "title": "猫猫被窝~",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=2"
+      },
+      {
+        "date": "2026-06-03 22:18+08:00",
+        "type": "chat",
+        "title": "小播一会！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=3"
+      },
+      {
+        "date": "2026-06-04 20:09+08:00",
+        "type": "game",
+        "title": "(瓦)甜蜜双排一会！",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=4"
+      },
+      {
+        "date": "2026-06-04 21:33+08:00",
+        "type": "chat",
+        "title": "【轻语】好好休息吧~",
+        "rec": "https://www.bilibili.com/video/BV1jD7z6WESv"
+      },
+      {
+        "date": "2026-06-05 15:40+08:00",
+        "type": "game",
+        "title": "(瓦)【有车位】情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=5"
+      },
+      {
+        "date": "2026-06-05 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=6"
+      },
+      {
+        "date": "2026-06-06 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】水友回！吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=7"
+      },
+      {
+        "date": "2026-06-07 20:10+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1uuVf6EEYK/?p=8"
+      }
+    ]
   }
 ]
