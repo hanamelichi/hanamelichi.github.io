@@ -218,6 +218,7 @@ function safeLink(url?: string) {
   try { const parsed = new URL(url); return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : undefined }
   catch { return undefined }
 }
+const missingReplay = (event: EventItem) => event.type !== 'rest' && !safeLink(event.rec)
 const dynamicLink = computed(() => {
   const id = selected.value && weekLinks.get(selected.value.date)
   return id && /^\d+$/.test(id) ? `https://t.bilibili.com/${id}` : undefined
@@ -281,10 +282,17 @@ const dynamicLink = computed(() => {
                 <span v-if="column === 0" class="week-number">{{ week.number }}</span>
                 <span class="day-number" :class="{ 'today-number': day.key === todayKey }">{{ day.day === 1 ? `${day.month}月1日` : day.day }}</span>
               </div>
-              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="label(event) + (event.title && event.title !== label(event) ? ' · ' + event.title : '')" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
+              <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="label(event) + (event.title && event.title !== label(event) ? ' · ' + event.title : '') + (missingReplay(event) ? ' · 暂无录播' : '')" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
                 <span class="event-kind">{{ label(event) }}</span>
                 <span class="event-title">{{ event.title && event.title !== label(event) ? event.title : "" }}</span>
                 <span v-if="event.type !== 'rest'" class="event-time">{{ formatTime(event) }}</span>
+                <svg v-if="missingReplay(event)" class="no-replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="暂无录播">
+                  <title>暂无录播</title>
+                  <rect x="3" y="5" width="18" height="14" rx="3"/>
+                  <path d="m10 9 5 3-5 3Z"/>
+                  <path d="M3 3l18 18" stroke="var(--event-bg)" stroke-width="4"/>
+                  <path d="M3 3l18 18"/>
+                </svg>
               </button>
             </div>
           </template>

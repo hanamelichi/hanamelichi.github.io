@@ -210,6 +210,13 @@
   line-height: 19px;
   font-variant-numeric: tabular-nums;
 }
+.winter-schedule .no-replay-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 19px;
+  color: #65717c;
+}
+.winter-schedule.is-night .no-replay-icon { color: #aeb8c3; }
 .winter-schedule .event-chip.type-game { --event-color: #234d7b; --event-bg: #dceafa; --badge-bg: #315b87; --badge-fg: #e9f4ff; }
 .winter-schedule .event-chip.type-watch { --event-color: #5e347b; --event-bg: #eee1f6; --badge-bg: #653c80; --badge-fg: #f5e9ff; }
 .winter-schedule .event-chip.type-collab { --event-color: #78401c; --event-bg: #f8e7d9; --badge-bg: #864b24; --badge-fg: #fff0df; }
