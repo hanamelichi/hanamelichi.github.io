@@ -60,7 +60,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-19 20:00+08:00",
         "type": "game",
-        "title": "【雀魂友人局】吃四就汪汪汪】"
+        "title": "【雀魂友人局】吃四就汪汪汪】",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=21"
       },
       {
         "date": "2026-12-20 15:35+08:00",
