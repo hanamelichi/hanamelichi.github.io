@@ -218,7 +218,7 @@ function safeLink(url?: string) {
   try { const parsed = new URL(url); return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : undefined }
   catch { return undefined }
 }
-const missingReplay = (event: EventItem) => event.type !== 'rest' && !safeLink(event.rec)
+const missingReplay = (event: EventItem) => !event.cancelled && event.type !== 'rest' && !safeLink(event.rec)
 const dynamicLink = computed(() => {
   const id = selected.value && weekLinks.get(selected.value.date)
   return id && /^\d+$/.test(id) ? `https://t.bilibili.com/${id}` : undefined
