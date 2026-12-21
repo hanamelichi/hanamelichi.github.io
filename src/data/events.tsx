@@ -19,6 +19,47 @@ export interface WeekItem { year: number; week: number; bilibili_url?: string; e
 export const events: WeekItem[] = [
   {
     "year": 2026,
+    "week": 52,
+    "events": [
+      {
+        "date": "2026-12-21 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告"
+      },
+      {
+        "date": "2026-12-22 20:00+08:00",
+        "type": "chat",
+        "title": "杂谈"
+      },
+      {
+        "date": "2026-12-23 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-12-24 20:00+08:00",
+        "type": "watch",
+        "title": "视频回"
+      },
+      {
+        "date": "2026-12-25 20:00+08:00",
+        "type": "chat",
+        "title": "杂谈"
+      },
+      {
+        "date": "2026-12-26 20:00+08:00",
+        "type": "game",
+        "title": "雀魂"
+      },
+      {
+        "date": "2026-12-27 20:00+08:00",
+        "type": "chat",
+        "title": "待定"
+      }
+    ]
+  },
+  {
+    "year": 2026,
     "week": 51,
     "events": [
       {
