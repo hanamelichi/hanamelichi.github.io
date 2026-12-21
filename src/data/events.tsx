@@ -42,6 +42,11 @@ export const events: WeekItem[] = [
         "title": "视频回"
       },
       {
+        "date": "2026-12-24 23:00+08:00",
+        "type": "noodles",
+        "title": "煮面"
+      },
+      {
         "date": "2026-12-25 20:00+08:00",
         "type": "chat",
         "title": "杂谈"
@@ -53,8 +58,8 @@ export const events: WeekItem[] = [
       },
       {
         "date": "2026-12-27 20:00+08:00",
-        "type": "chat",
-        "title": "待定"
+        "type": "game",
+        "title": "瓦"
       }
     ]
   },
