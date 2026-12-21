@@ -2282,5 +2282,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=32"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 16,
+    "events": [
+      {
+        "date": "2026-04-13 19:30+08:00",
+        "type": "prayer",
+        "title": "3秒不说话直接禁言",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=17"
+      },
+      {
+        "date": "2026-04-14 19:39+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)3秒不说话直接禁言",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=18"
+      },
+      {
+        "date": "2026-04-15 22:49+08:00",
+        "type": "bed",
+        "title": "3秒不说话直接禁言",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=19"
+      },
+      {
+        "date": "2026-04-16 20:00+08:00",
+        "type": "watch",
+        "title": "(视频+瓦)3秒不说话直接禁言",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=20"
+      },
+      {
+        "date": "2026-04-17 20:15+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=21"
+      },
+      {
+        "date": "2026-04-18 14:01+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=22"
+      },
+      {
+        "date": "2026-04-18 20:08+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=23"
+      },
+      {
+        "date": "2026-04-19 20:05+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=24"
+      }
+    ]
   }
 ]
