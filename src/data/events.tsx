@@ -2079,5 +2079,82 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=25"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 19,
+    "events": [
+      {
+        "date": "2026-05-04 14:10+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=6"
+      },
+      {
+        "date": "2026-05-04 20:20+08:00",
+        "type": "prayer",
+        "title": "来忏悔祷告吧！",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=7"
+      },
+      {
+        "date": "2026-05-05 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=8"
+      },
+      {
+        "date": "2026-05-05 22:20+08:00",
+        "type": "noodles",
+        "title": "轻语吃播助眠",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=9"
+      },
+      {
+        "date": "2026-05-06 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=10"
+      },
+      {
+        "date": "2026-05-07 20:00+08:00",
+        "type": "watch",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=11"
+      },
+      {
+        "date": "2026-05-08 17:31+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=12"
+      },
+      {
+        "date": "2026-05-08 20:00+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=13"
+      },
+      {
+        "date": "2026-05-09 15:24+08:00",
+        "type": "game",
+        "title": "(瓦)【有车位】情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=14"
+      },
+      {
+        "date": "2026-05-09 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=15"
+      },
+      {
+        "date": "2026-05-10 14:42+08:00",
+        "type": "game",
+        "title": "(瓦)进来不许喊妈妈，但节日快乐"
+      },
+      {
+        "date": "2026-05-10 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=17"
+      }
+    ]
   }
 ]
