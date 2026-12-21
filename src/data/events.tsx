@@ -2156,5 +2156,65 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=17"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 18,
+    "events": [
+      {
+        "date": "2026-04-27 20:00+08:00",
+        "type": "bed",
+        "title": "困困困，不想起床",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=33"
+      },
+      {
+        "date": "2026-04-28 20:07+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=34"
+      },
+      {
+        "date": "2026-04-29 20:10+08:00",
+        "type": "game",
+        "title": "(瓦+杂谈)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=35"
+      },
+      {
+        "date": "2026-04-30 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=36"
+      },
+      {
+        "date": "2026-05-01 13:52+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k"
+      },
+      {
+        "date": "2026-05-01 20:52+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)不好！睡过头了！",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=2"
+      },
+      {
+        "date": "2026-05-02 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】水友回！吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=3"
+      },
+      {
+        "date": "2026-05-03 13:51+08:00",
+        "type": "game",
+        "title": "瓦瓦瓦！",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=4"
+      },
+      {
+        "date": "2026-05-03 20:04+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=5"
+      }
+    ]
   }
 ]
