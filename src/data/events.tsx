@@ -2025,5 +2025,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=33"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 20,
+    "events": [
+      {
+        "date": "2026-05-11 20:00+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)祷告时间",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=18"
+      },
+      {
+        "date": "2026-05-12 20:27+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=19"
+      },
+      {
+        "date": "2026-05-13 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=20"
+      },
+      {
+        "date": "2026-05-14 20:00+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)今日破碎虚弱萌萌工作音",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=21"
+      },
+      {
+        "date": "2026-05-15 20:00+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=22"
+      },
+      {
+        "date": "2026-05-16 16:06+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=23"
+      },
+      {
+        "date": "2026-05-16 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=24"
+      },
+      {
+        "date": "2026-05-17 20:00+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=25"
+      }
+    ]
   }
 ]
