@@ -24,7 +24,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-21 20:00+08:00",
         "type": "prayer",
-        "title": "祷告"
+        "title": "-祷告回-"
       },
       {
         "date": "2026-12-22 20:00+08:00",
