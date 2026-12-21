@@ -2223,5 +2223,64 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1MRVP6FE5k/?p=5"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 17,
+    "events": [
+      {
+        "date": "2026-04-20 20:00+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)要来祷告忏悔吗？",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=25"
+      },
+      {
+        "date": "2026-04-21 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=26"
+      },
+      {
+        "date": "2026-04-22 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-04-23 20:00+08:00",
+        "type": "game",
+        "title": "二游小白玩异环",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=27"
+      },
+      {
+        "date": "2026-04-24 19:33+08:00",
+        "type": "chat",
+        "title": "(杂谈+耐久瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=28"
+      },
+      {
+        "date": "2026-04-25 16:09+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=29"
+      },
+      {
+        "date": "2026-04-25 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=30"
+      },
+      {
+        "date": "2026-04-26 13:50+08:00",
+        "type": "chat",
+        "title": "变成小狗了~",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=31"
+      },
+      {
+        "date": "2026-04-26 20:38+08:00",
+        "type": "chat",
+        "title": "变成小狗了~",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=32"
+      }
+    ]
   }
 ]
