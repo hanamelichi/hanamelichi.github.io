@@ -61,7 +61,8 @@ export const events: WeekItem[] = [
         "type": "game",
         "title": "瓦"
       }
-    ]
+    ],
+    "bilibili_url": "1284292468168196103"
   },
   {
     "year": 2026,
