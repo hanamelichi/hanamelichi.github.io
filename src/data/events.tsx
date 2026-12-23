@@ -2468,5 +2468,71 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=8"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 13,
+    "events": [
+      {
+        "date": "2026-03-23 22:58+08:00",
+        "type": "bed",
+        "title": "来被窝里面忏悔吧",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=34"
+      },
+      {
+        "date": "2026-03-24 20:05+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=35"
+      },
+      {
+        "date": "2026-03-25 20:11+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=36"
+      },
+      {
+        "date": "2026-03-26 20:11+08:00",
+        "type": "watch",
+        "title": "(视频+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=37"
+      },
+      {
+        "date": "2026-03-27 20:07+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=39"
+      },
+      {
+        "date": "2026-03-27 22:52+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=38"
+      },
+      {
+        "date": "2026-03-28 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=41"
+      },
+      {
+        "date": "2026-03-29 09:27+08:00",
+        "type": "chat",
+        "title": "早安！来闲聊吧~",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=42"
+      },
+      {
+        "date": "2026-03-29 13:46+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=43"
+      },
+      {
+        "date": "2026-03-29 20:05+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=44"
+      }
+    ]
   }
 ]
