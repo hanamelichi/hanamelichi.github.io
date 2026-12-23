@@ -2534,5 +2534,71 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=44"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 12,
+    "events": [
+      {
+        "date": "2026-03-16 19:55+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)来祷告吧！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=24"
+      },
+      {
+        "date": "2026-03-17 20:30+08:00",
+        "type": "game",
+        "title": "瓦一会然后轻语",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=25"
+      },
+      {
+        "date": "2026-03-17 23:07+08:00",
+        "type": "noodles",
+        "title": "【轻语】一起被我吃掉",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=26"
+      },
+      {
+        "date": "2026-03-18 22:58+08:00",
+        "type": "bed",
+        "title": "被窝被窝喜欢你",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=27"
+      },
+      {
+        "date": "2026-03-19 19:40+08:00",
+        "type": "watch",
+        "title": "可爱猫娘鉴赏视频",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=28"
+      },
+      {
+        "date": "2026-03-19 22:45+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=29"
+      },
+      {
+        "date": "2026-03-20 20:00+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=30"
+      },
+      {
+        "date": "2026-03-20 22:49+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=31"
+      },
+      {
+        "date": "2026-03-21 21:13+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=32"
+      },
+      {
+        "date": "2026-03-22 20:03+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=33"
+      }
+    ]
   }
 ]
