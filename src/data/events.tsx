@@ -2396,5 +2396,77 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=16"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 14,
+    "events": [
+      {
+        "date": "2026-03-30 20:00+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)有什么想要倾诉的吗？",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=45"
+      },
+      {
+        "date": "2026-03-31 20:00+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=46"
+      },
+      {
+        "date": "2026-03-31 22:49+08:00",
+        "type": "noodles",
+        "title": "【轻语】该睡觉了",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=47"
+      },
+      {
+        "date": "2026-04-01 23:00+08:00",
+        "type": "bed",
+        "title": "被我骗骗呢~",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/"
+      },
+      {
+        "date": "2026-04-02 20:00+08:00",
+        "type": "watch",
+        "title": "(视频+瓦)治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=2"
+      },
+      {
+        "date": "2026-04-03 20:14+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=3"
+      },
+      {
+        "date": "2026-04-04 13:30+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=4"
+      },
+      {
+        "date": "2026-04-04 20:02+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=5"
+      },
+      {
+        "date": "2026-04-05 11:04+08:00",
+        "type": "chat",
+        "title": "小播一会，看主播女孩",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=6"
+      },
+      {
+        "date": "2026-04-05 14:12+08:00",
+        "type": "game",
+        "title": "情绪稳定温柔可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=7"
+      },
+      {
+        "date": "2026-04-05 20:19+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=8"
+      }
+    ]
   }
 ]
