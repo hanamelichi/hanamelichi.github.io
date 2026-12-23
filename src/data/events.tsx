@@ -30,7 +30,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-22 20:00+08:00",
         "type": "chat",
-        "title": "-小小杂谈一下-"
+        "title": "-小小杂谈一下-",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=25"
       },
       {
         "date": "2026-12-23 20:00+08:00",
@@ -2334,6 +2335,65 @@ export const events: WeekItem[] = [
         "type": "chat",
         "title": "情绪稳定温柔可爱",
         "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=24"
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "week": 15,
+    "events": [
+      {
+        "date": "2026-04-06 22:31+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=9"
+      },
+      {
+        "date": "2026-04-07 20:03+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=10"
+      },
+      {
+        "date": "2026-04-08 20:00+08:00",
+        "type": "rest",
+        "title": "定休"
+      },
+      {
+        "date": "2026-04-09 20:33+08:00",
+        "type": "chat",
+        "title": "哦耶耶耶！可爱荔枝来啦",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=11"
+      },
+      {
+        "date": "2026-04-10 19:28+08:00",
+        "type": "chat",
+        "title": "情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=12"
+      },
+      {
+        "date": "2026-04-10 22:01+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=13"
+      },
+      {
+        "date": "2026-04-11 14:32+08:00",
+        "type": "game",
+        "title": "(瓦)情绪稳定温柔可爱",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=14"
+      },
+      {
+        "date": "2026-04-11 20:08+08:00",
+        "type": "game",
+        "title": "【雀魂】吃四就汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=15"
+      },
+      {
+        "date": "2026-04-12 19:10+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)不会禁言总督",
+        "rec": "https://www.bilibili.com/video/BV1a4VN6TEZC/?p=16"
       }
     ]
   }
