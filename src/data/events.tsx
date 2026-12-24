@@ -46,7 +46,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-24 23:00+08:00",
         "type": "noodles",
-        "title": "煮面"
+        "title": "【3dio】-雨夜煮煮-"
       },
       {
         "date": "2026-12-25 20:00+08:00",
