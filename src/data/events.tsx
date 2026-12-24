@@ -41,7 +41,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-24 20:00+08:00",
         "type": "watch",
-        "title": "视频回"
+        "title": "-—起看视频、-"
       },
       {
         "date": "2026-12-24 23:00+08:00",
