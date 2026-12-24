@@ -3069,5 +3069,77 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1167421657852149776"
+  },
+  {
+    "year": 2026,
+    "week": 6,
+    "events": [
+      {
+        "date": "2026-02-02 19:58+08:00",
+        "type": "prayer",
+        "title": "可爱治愈系ai祷告回",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=5"
+      },
+      {
+        "date": "2026-02-03 14:42+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=7"
+      },
+      {
+        "date": "2026-02-03 20:00+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai轻语尝试",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=8"
+      },
+      {
+        "date": "2026-02-03 23:09+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1jZcMzzEtf/"
+      },
+      {
+        "date": "2026-02-04 23:00+08:00",
+        "type": "bed",
+        "title": "被窝被窝被我吃掉吧唔",
+        "rec": "https://www.bilibili.com/video/BV1oSc4zoEZp"
+      },
+      {
+        "date": "2026-02-05 21:00+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV1qSc4zoEhR"
+      },
+      {
+        "date": "2026-02-06 14:36+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1qSc4zoEtk"
+      },
+      {
+        "date": "2026-02-06 19:37+08:00",
+        "type": "game",
+        "title": "宅宅玩玩谐音梗！",
+        "rec": "https://www.bilibili.com/video/BV1X7c4zUEiv/"
+      },
+      {
+        "date": "2026-02-07 13:23+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1Q7c4zUE2K"
+      },
+      {
+        "date": "2026-02-07 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)雀魂水友回，吃四汪汪",
+        "rec": "https://www.bilibili.com/video/BV1Xjc4zJEap"
+      },
+      {
+        "date": "2026-02-08 19:41+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)可爱治愈系杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1vGZQBEE2e"
+      }
+    ]
   }
 ]
