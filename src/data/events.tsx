@@ -2865,5 +2865,100 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 8,
+    "events": [
+      {
+        "date": "2026-02-16 15:24+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹"
+      },
+      {
+        "date": "2026-02-16 18:32+08:00",
+        "type": "game",
+        "title": "(雀魂)一起跨年吧~",
+        "rec": "https://www.bilibili.com/video/BV1dGZQBEE4g"
+      },
+      {
+        "date": "2026-02-16 21:42+08:00",
+        "type": "chat",
+        "title": "一起跨年吧~",
+        "rec": "https://www.bilibili.com/video/BV1vGZQBEE1D"
+      },
+      {
+        "date": "2026-02-17 15:05+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=35"
+      },
+      {
+        "date": "2026-02-17 20:02+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=36"
+      },
+      {
+        "date": "2026-02-18 14:54+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=37"
+      },
+      {
+        "date": "2026-02-18 19:47+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=38"
+      },
+      {
+        "date": "2026-02-19 14:44+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=39"
+      },
+      {
+        "date": "2026-02-19 19:34+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=40"
+      },
+      {
+        "date": "2026-02-19 23:16+08:00",
+        "type": "noodles",
+        "title": "【轻语】和我进入香甜的梦吧",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=41"
+      },
+      {
+        "date": "2026-02-20 14:26+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=42"
+      },
+      {
+        "date": "2026-02-20 19:58+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=43"
+      },
+      {
+        "date": "2026-02-21 14:56+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=44"
+      },
+      {
+        "date": "2026-02-21 20:04+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=45"
+      },
+      {
+        "date": "2026-02-22 23:00+08:00",
+        "type": "bed",
+        "title": "软绵绵被窝回",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=46"
+      }
+    ]
   }
 ]
