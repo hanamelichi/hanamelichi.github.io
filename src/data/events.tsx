@@ -3147,6 +3147,66 @@ export const events: WeekItem[] = [
     "week": 5,
     "events": [
       {
+        "date": "2026-01-26 20:18+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai祷告回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=43"
+      },
+      {
+        "date": "2026-01-27 19:56+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai祷告回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=45"
+      },
+      {
+        "date": "2026-01-27 23:06+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=44"
+      },
+      {
+        "date": "2026-01-28 15:31+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=47"
+      },
+      {
+        "date": "2026-01-28 23:14+08:00",
+        "type": "bed",
+        "title": "软软被窝回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=48"
+      },
+      {
+        "date": "2026-01-29 19:54+08:00",
+        "type": "watch",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=49"
+      },
+      {
+        "date": "2026-01-29 23:02+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=50"
+      },
+      {
+        "date": "2026-01-30 19:52+08:00",
+        "type": "game",
+        "title": "(雀魂杂谈)可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=51"
+      },
+      {
+        "date": "2026-01-31 09:11+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=53"
+      },
+      {
+        "date": "2026-01-31 20:08+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=52"
+      },
+      {
         "date": "2026-02-01 00:11+08:00",
         "type": "game",
         "title": "萌妹打瓦真的不来看看吗",
@@ -3170,6 +3230,7 @@ export const events: WeekItem[] = [
         "title": "萌妹打瓦真的不来看看吗",
         "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=4"
       }
-    ]
+    ],
+    "bilibili_url": "1162817650479333408"
   }
 ]
