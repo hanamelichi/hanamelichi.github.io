@@ -2745,5 +2745,125 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1175486038733225985"
+  },
+  {
+    "year": 2026,
+    "week": 9,
+    "events": [
+      {
+        "date": "2026-02-23 14:38+08:00",
+        "type": "fitness",
+        "title": "跑步！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=47"
+      },
+      {
+        "date": "2026-02-23 16:29+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=48"
+      },
+      {
+        "date": "2026-02-23 20:02+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=49"
+      },
+      {
+        "date": "2026-02-24 14:16+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=50"
+      },
+      {
+        "date": "2026-02-24 20:00+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=51"
+      },
+      {
+        "date": "2026-02-24 22:15+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=52"
+      },
+      {
+        "date": "2026-02-25 14:42+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=53"
+      },
+      {
+        "date": "2026-02-25 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=54"
+      },
+      {
+        "date": "2026-02-26 09:10+08:00",
+        "type": "chat",
+        "title": "早安！陪着你工作~",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=55"
+      },
+      {
+        "date": "2026-02-26 14:38+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=56"
+      },
+      {
+        "date": "2026-02-26 19:34+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=57"
+      },
+      {
+        "date": "2026-02-26 21:09+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=58"
+      },
+      {
+        "date": "2026-02-27 15:05+08:00",
+        "type": "game",
+        "title": "黑铁瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=59"
+      },
+      {
+        "date": "2026-02-27 19:58+08:00",
+        "type": "chat",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=60"
+      },
+      {
+        "date": "2026-02-27 22:16+08:00",
+        "type": "game",
+        "title": "白银瓦学妹想上分",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=61"
+      },
+      {
+        "date": "2026-02-28 14:19+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=62"
+      },
+      {
+        "date": "2026-02-28 19:58+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四就汪汪",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=63"
+      },
+      {
+        "date": "2026-02-28 23:17+08:00",
+        "type": "game",
+        "title": "【水友回】治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=2"
+      },
+      {
+        "date": "2026-03-01 20:00+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)虚弱社畜ai碎碎念",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/"
+      }
+    ]
   }
 ]
