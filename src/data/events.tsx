@@ -2542,8 +2542,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-03-16 19:55+08:00",
         "type": "prayer",
-        "title": "(杂谈+瓦)来祷告吧！",
-        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=24"
+        "title": "来祷告吧！"
       },
       {
         "date": "2026-03-17 20:30+08:00",
@@ -2600,5 +2599,84 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=33"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 11,
+    "events": [
+      {
+        "date": "2026-03-09 20:00+08:00",
+        "type": "prayer",
+        "title": "周一祷告忏悔回！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=13"
+      },
+      {
+        "date": "2026-03-09 22:56+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=14"
+      },
+      {
+        "date": "2026-03-10 14:43+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=15"
+      },
+      {
+        "date": "2026-03-10 20:05+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=16"
+      },
+      {
+        "date": "2026-03-10 22:48+08:00",
+        "type": "noodles",
+        "title": "【轻语】睡个好觉吧",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=17"
+      },
+      {
+        "date": "2026-03-11 20:00+08:00",
+        "type": "game",
+        "title": "(瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=18"
+      },
+      {
+        "date": "2026-03-12 19:53+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=19"
+      },
+      {
+        "date": "2026-03-13 23:02+08:00",
+        "type": "bed",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=20"
+      },
+      {
+        "date": "2026-03-14 13:53+08:00",
+        "type": "game",
+        "title": "翘课来打瓦！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=21"
+      },
+      {
+        "date": "2026-03-14 20:01+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)【雀魂水友回】翘课来打雀！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=22"
+      },
+      {
+        "date": "2026-03-15 13:40+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=23"
+      },
+      {
+        "date": "2026-03-15 21:09+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)周一不想上班！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=24"
+      }
+    ],
+    "bilibili_url": "1177732667425161241"
   }
 ]
