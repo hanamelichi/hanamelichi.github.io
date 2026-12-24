@@ -2678,5 +2678,72 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1177732667425161241"
+  },
+  {
+    "year": 2026,
+    "week": 10,
+    "events": [
+      {
+        "date": "2026-03-02 20:00+08:00",
+        "type": "prayer",
+        "title": "(瓦)祷告忏悔回‘",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=3"
+      },
+      {
+        "date": "2026-03-03 22:50+08:00",
+        "type": "bed",
+        "title": "呼呼呼被窝回",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=4"
+      },
+      {
+        "date": "2026-03-04 22:34+08:00",
+        "type": "noodles",
+        "title": "轻语，伴你入睡~",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=5"
+      },
+      {
+        "date": "2026-03-05 20:02+08:00",
+        "type": "watch",
+        "title": "治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=6"
+      },
+      {
+        "date": "2026-03-05 23:14+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=7"
+      },
+      {
+        "date": "2026-03-06 21:38+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=8"
+      },
+      {
+        "date": "2026-03-07 14:59+08:00",
+        "type": "game",
+        "title": "白银瓦学妹想上黄金！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=9"
+      },
+      {
+        "date": "2026-03-07 20:24+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=10"
+      },
+      {
+        "date": "2026-03-08 14:05+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=11"
+      },
+      {
+        "date": "2026-03-08 20:00+08:00",
+        "type": "game",
+        "title": "(clanned+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV17PGf6ZEPm/?p=12"
+      }
+    ],
+    "bilibili_url": "1175486038733225985"
   }
 ]
