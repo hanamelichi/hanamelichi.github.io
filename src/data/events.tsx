@@ -3141,5 +3141,35 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1vGZQBEE2e"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 5,
+    "events": [
+      {
+        "date": "2026-02-01 00:11+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=3"
+      },
+      {
+        "date": "2026-02-01 15:58+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt"
+      },
+      {
+        "date": "2026-02-01 19:58+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=2"
+      },
+      {
+        "date": "2026-02-01 23:15+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=4"
+      }
+    ]
   }
 ]
