@@ -2960,5 +2960,114 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=46"
       }
     ]
+  },
+  {
+    "year": 2026,
+    "week": 7,
+    "events": [
+      {
+        "date": "2026-02-09 14:57+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=16"
+      },
+      {
+        "date": "2026-02-09 20:01+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=17"
+      },
+      {
+        "date": "2026-02-10 09:35+08:00",
+        "type": "chat",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=19"
+      },
+      {
+        "date": "2026-02-10 15:36+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=20"
+      },
+      {
+        "date": "2026-02-10 19:49+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=21"
+      },
+      {
+        "date": "2026-02-10 22:02+08:00",
+        "type": "noodles",
+        "title": "【轻语】一起来吃糖吗？",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=22"
+      },
+      {
+        "date": "2026-02-11 13:57+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=23"
+      },
+      {
+        "date": "2026-02-11 23:05+08:00",
+        "type": "bed",
+        "title": "软绵绵的被窝要进来嘛",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=24"
+      },
+      {
+        "date": "2026-02-12 15:35+08:00",
+        "type": "fitness",
+        "title": "运动一下！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=25"
+      },
+      {
+        "date": "2026-02-12 19:31+08:00",
+        "type": "chat",
+        "title": "可爱治愈系杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=26"
+      },
+      {
+        "date": "2026-02-12 21:34+08:00",
+        "type": "game",
+        "title": "(杂谈+瓦)可爱治愈系杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=26&t=1790"
+      },
+      {
+        "date": "2026-02-13 15:00+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=27"
+      },
+      {
+        "date": "2026-02-13 19:31+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)【雀魂水友回】吃四就汪汪！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=28"
+      },
+      {
+        "date": "2026-02-14 13:39+08:00",
+        "type": "game",
+        "title": "情人节也要打瓦！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=30"
+      },
+      {
+        "date": "2026-02-14 19:30+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)情人节一起甜甜甜吧~",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=31"
+      },
+      {
+        "date": "2026-02-15 14:13+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=32"
+      },
+      {
+        "date": "2026-02-15 19:46+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)治愈系可爱杂谈！",
+        "rec": "https://www.bilibili.com/video/BV1c6Gf6PEKt/?p=33"
+      }
+    ],
+    "bilibili_url": "1167421657852149776"
   }
 ]
