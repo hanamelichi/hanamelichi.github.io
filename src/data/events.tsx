@@ -3480,5 +3480,59 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1155123031890198533"
+  },
+  {
+    "year": 2026,
+    "week": 1,
+    "events": [
+      {
+        "date": "2026-01-01 14:03+08:00",
+        "type": "chat",
+        "title": "新衣出道回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=2"
+      },
+      {
+        "date": "2026-01-01 20:00+08:00",
+        "type": "chat",
+        "title": "新衣出道回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=3"
+      },
+      {
+        "date": "2026-01-02 20:00+08:00",
+        "type": "chat",
+        "title": "新衣出道回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=4"
+      },
+      {
+        "date": "2026-01-02 23:04+08:00",
+        "type": "game",
+        "title": "第一次打瓦",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=5"
+      },
+      {
+        "date": "2026-01-03 15:10+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=6"
+      },
+      {
+        "date": "2026-01-03 20:00+08:00",
+        "type": "game",
+        "title": "雀魂水友回，吃四汪汪",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=7"
+      },
+      {
+        "date": "2026-01-04 19:30+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai新衣中",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=8"
+      },
+      {
+        "date": "2026-01-04 22:55+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=8&t=12037"
+      }
+    ]
   }
 ]
