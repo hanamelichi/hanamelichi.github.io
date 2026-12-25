@@ -3486,6 +3486,12 @@ export const events: WeekItem[] = [
     "week": 1,
     "events": [
       {
+        "date": "2025-12-31 20:15+08:00",
+        "type": "special",
+        "title": "跨年新衣出道回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D"
+      },
+      {
         "date": "2026-01-01 14:03+08:00",
         "type": "chat",
         "title": "新衣出道回",
