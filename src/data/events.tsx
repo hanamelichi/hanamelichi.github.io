@@ -3397,5 +3397,88 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1157715474124898312"
+  },
+  {
+    "year": 2026,
+    "week": 2,
+    "events": [
+      {
+        "date": "2026-01-05 19:45+08:00",
+        "type": "prayer",
+        "title": "祷告忏悔回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=9"
+      },
+      {
+        "date": "2026-01-06 16:56+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=10"
+      },
+      {
+        "date": "2026-01-06 19:39+08:00",
+        "type": "chat",
+        "title": "真的很像本子女主吗？",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=11"
+      },
+      {
+        "date": "2026-01-06 22:59+08:00",
+        "type": "game",
+        "title": "(瓦)真的很像本子女主吗？",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=11&t=11851"
+      },
+      {
+        "date": "2026-01-07 22:13+08:00",
+        "type": "game",
+        "title": "(瓦)真的很像本子女主吗？",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=12"
+      },
+      {
+        "date": "2026-01-08 19:49+08:00",
+        "type": "watch",
+        "title": "真的很像本子女主吗？",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=13"
+      },
+      {
+        "date": "2026-01-08 22:58+08:00",
+        "type": "game",
+        "title": "(瓦)真的很像本子女主吗？",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=14"
+      },
+      {
+        "date": "2026-01-09 19:57+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai新衣中"
+      },
+      {
+        "date": "2026-01-09 23:14+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗"
+      },
+      {
+        "date": "2026-01-10 19:05+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】吃四汪汪汪",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=15"
+      },
+      {
+        "date": "2026-01-10 22:44+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=16"
+      },
+      {
+        "date": "2026-01-11 19:33+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai新衣中",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=17"
+      },
+      {
+        "date": "2026-01-11 22:40+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=18"
+      }
+    ],
+    "bilibili_url": "1155123031890198533"
   }
 ]
