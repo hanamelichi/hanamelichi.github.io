@@ -3234,5 +3234,78 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1162817650479333408"
+  },
+  {
+    "year": 2026,
+    "week": 4,
+    "events": [
+      {
+        "date": "2026-01-19 19:52+08:00",
+        "type": "prayer",
+        "title": "(杂谈+瓦)超治愈的祷告忏悔回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=32"
+      },
+      {
+        "date": "2026-01-20 21:45+08:00",
+        "type": "chat",
+        "title": "(杂谈+瓦)可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=33"
+      },
+      {
+        "date": "2026-01-21 23:11+08:00",
+        "type": "bed",
+        "title": "暖暖的被窝回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=35"
+      },
+      {
+        "date": "2026-01-22 19:59+08:00",
+        "type": "watch",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=36"
+      },
+      {
+        "date": "2026-01-23 20:00+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV1d6zDBvET1"
+      },
+      {
+        "date": "2026-01-23 22:55+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=37"
+      },
+      {
+        "date": "2026-01-24 20:00+08:00",
+        "type": "game",
+        "title": "【雀魂水友回】可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=38"
+      },
+      {
+        "date": "2026-01-25 09:12+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=39"
+      },
+      {
+        "date": "2026-01-25 13:57+08:00",
+        "type": "game",
+        "title": "(瓦)和可爱妹妹一起打！",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=40"
+      },
+      {
+        "date": "2026-01-25 20:00+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=41"
+      },
+      {
+        "date": "2026-01-25 23:04+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=42"
+      }
+    ],
+    "bilibili_url": "1159907857351573520"
   }
 ]
