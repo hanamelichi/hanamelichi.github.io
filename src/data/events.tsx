@@ -3307,5 +3307,95 @@ export const events: WeekItem[] = [
       }
     ],
     "bilibili_url": "1159907857351573520"
+  },
+  {
+    "year": 2026,
+    "week": 3,
+    "events": [
+      {
+        "date": "2026-01-12 19:36+08:00",
+        "type": "prayer",
+        "title": "祷告忏悔回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=19"
+      },
+      {
+        "date": "2026-01-12 22:41+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=20"
+      },
+      {
+        "date": "2026-01-13 16:01+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=21"
+      },
+      {
+        "date": "2026-01-13 19:55+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=22"
+      },
+      {
+        "date": "2026-01-13 22:55+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗"
+      },
+      {
+        "date": "2026-01-14 23:05+08:00",
+        "type": "bed",
+        "title": "超级喜欢你的被窝回",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=23"
+      },
+      {
+        "date": "2026-01-15 14:20+08:00",
+        "type": "game",
+        "title": "萌妹打瓦真的不来看看吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=24"
+      },
+      {
+        "date": "2026-01-15 20:00+08:00",
+        "type": "watch",
+        "title": "视频鉴赏",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=25"
+      },
+      {
+        "date": "2026-01-15 23:00+08:00",
+        "type": "game",
+        "title": "瓦",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=25&t=11302"
+      },
+      {
+        "date": "2026-01-16 20:00+08:00",
+        "type": "chat",
+        "title": "可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=26"
+      },
+      {
+        "date": "2026-01-16 23:11+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=27"
+      },
+      {
+        "date": "2026-01-17 19:01+08:00",
+        "type": "game",
+        "title": "雀魂回：可爱治愈系ai",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=29"
+      },
+      {
+        "date": "2026-01-17 21:55+08:00",
+        "type": "game",
+        "title": "打瓦打的很好笑可以吗",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=28"
+      },
+      {
+        "date": "2026-01-18 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂+瓦)和美少女们一起雀魂",
+        "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=31"
+      }
+    ],
+    "bilibili_url": "1157715474124898312"
   }
 ]
