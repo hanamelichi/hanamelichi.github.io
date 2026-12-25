@@ -41,12 +41,14 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-24 20:00+08:00",
         "type": "watch",
-        "title": "-—起看视频、-"
+        "title": "-—起看视频、-",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=26"
       },
       {
         "date": "2026-12-24 23:00+08:00",
         "type": "noodles",
-        "title": "【3dio】-雨夜煮煮-"
+        "title": "【3dio】-雨夜煮煮-",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=27"
       },
       {
         "date": "2026-12-25 20:00+08:00",
