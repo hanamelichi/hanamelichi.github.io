@@ -53,7 +53,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-25 20:00+08:00",
         "type": "chat",
-        "title": "圣诞节快乐！"
+        "title": "圣诞节快乐！",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=28"
       },
       {
         "date": "2026-12-26 20:00+08:00",
