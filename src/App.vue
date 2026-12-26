@@ -57,6 +57,11 @@ function syncClock() {
   clockTimer = window.setTimeout(syncClock, hourMs - now.value.getTime() % hourMs)
 }
 
+// Load the decorative mascot only when a desktop has a usable side gutter.
+const showDesktopMascot = ref(false)
+let mascotMedia: MediaQueryList | undefined
+function syncMascot() { showDesktopMascot.value = mascotMedia?.matches ?? false }
+
 const query = ref('')
 const showRest = ref(true)
 const use24h = ref(true)
@@ -126,6 +131,9 @@ function onDetailScroll(event: Event) {
 function onDetailResize() { if (selected.value) positionDetail() }
 onMounted(() => {
   syncClock()
+  mascotMedia = window.matchMedia('(min-width: 1121px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+  syncMascot()
+  mascotMedia.addEventListener('change', syncMascot)
   document.addEventListener('visibilitychange', syncClock)
   window.addEventListener('pageshow', syncClock)
   window.addEventListener('focus', syncClock)
@@ -137,6 +145,7 @@ onMounted(() => {
   window.addEventListener('resize', onDetailResize)
 })
 onUnmounted(() => {
+  mascotMedia?.removeEventListener('change', syncMascot)
   window.clearTimeout(clockTimer)
   document.removeEventListener('visibilitychange', syncClock)
   window.removeEventListener('pageshow', syncClock)
@@ -231,6 +240,8 @@ const dynamicLink = computed(() => {
       <h1>schedule</h1>
       <p class="winter-sr-only">活动/直播日程</p>
     </header>
+
+    <img v-if="showDesktopMascot" class="desktop-mascot" src="/mascot-idle-50be5671.webp" width="210" height="290" alt="" aria-hidden="true" draggable="false" decoding="async">
 
     <section class="calendar-panel" aria-label="直播月历">
       <div class="calendar-toolbar">
