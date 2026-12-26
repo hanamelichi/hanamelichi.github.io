@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">花芽荔枝 · 青瞳花饰</title>
+  <defs>
+    <linearGradient id="tile" x1="18" y1="6" x2="110" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#616071"/>
+      <stop offset="1" stop-color="#393A48"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="47" y1="16" x2="77" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF"/>
+      <stop offset=".55" stop-color="#E2EDF5"/>
+      <stop offset="1" stop-color="#A4CDD4"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".43" cy=".25" r=".75">
+      <stop stop-color="#D3FFF2"/>
+      <stop offset=".43" stop-color="#89E9D9"/>
+      <stop offset="1" stop-color="#389D99"/>
+    </radialGradient>
+    <g id="flower-petal">
+      <path d="M64 66C56 60 47 48 48 37C49 25 58 17 64 12C70 17 79 25 80 37C81 48 72 60 64 66Z" fill="url(#petal)" stroke="#787C92" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M64 17C63 34 62 47 64 58C58 47 54 36 55 29Z" fill="#FFFFFF" opacity=".55"/>
+      <path d="M64 17C69 31 73 43 64 58C67 44 66 33 64 17Z" fill="#A2C9D3" opacity=".65"/>
+    </g>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="29" fill="url(#tile)"/>
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="none" stroke="#A5A3BA" stroke-opacity=".35" stroke-width="1.4"/>
+  <g transform="translate(0 2)">
+    <use xlink:href="#flower-petal"/>
+    <use xlink:href="#flower-petal" transform="rotate(72 64 64)"/>
+    <use xlink:href="#flower-petal" transform="rotate(144 64 64)"/>
+    <use xlink:href="#flower-petal" transform="rotate(216 64 64)"/>
+    <use xlink:href="#flower-petal" transform="rotate(288 64 64)"/>
+    <circle cx="64" cy="64" r="15.2" fill="#FBFCFE" stroke="#777D8E" stroke-width="1.6"/>
+    <circle cx="64" cy="64" r="11.9" fill="url(#gem)" stroke="#439996" stroke-width="1.2"/>
+    <path d="M64 53.5Q68 61 73.3 64Q67 67.4 64 74.5Q61 67.4 54.7 64Q60 61 64 53.5Z" fill="#3B9E9B" opacity=".77"/>
+    <path d="M64 53.5L69.1 59.4L64 64L58.9 59.4Z" fill="#DFFFF8" opacity=".88"/>
+    <circle cx="60.8" cy="59" r="2.1" fill="#FFF" opacity=".95"/>
+  </g>
+</svg>
