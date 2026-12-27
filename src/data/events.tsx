@@ -65,7 +65,7 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-27 20:00+08:00",
         "type": "game",
-        "title": "瓦"
+        "title": "【瓦】冰冷的气温让枪女消失"
       }
     ],
     "bilibili_url": "1284292468168196103"
