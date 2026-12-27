@@ -63,9 +63,10 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=29"
       },
       {
-        "date": "2026-12-27 20:00+08:00",
+        "date": "2026-12-27 19:56+08:00",
         "type": "game",
-        "title": "【瓦】冰冷的气温让枪女消失"
+        "title": "【瓦】冰冷的气温让枪女消失",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=30"
       }
     ],
     "bilibili_url": "1284292468168196103"
