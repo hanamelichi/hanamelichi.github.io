@@ -25,6 +25,41 @@ export const events: WeekItem[] = [
         "date": "2026-12-28 20:00+08:00",
         "type": "prayer",
         "title": "-祷告回-"
+      },
+      {
+        "date": "2026-12-29 20:00+08:00",
+        "type": "chat",
+        "title": "杂谈"
+      },
+      {
+        "date": "2026-12-30 20:00+08:00",
+        "type": "game",
+        "title": "stuck on me"
+      },
+      {
+        "date": "2026-12-31 20:00+08:00",
+        "type": "special",
+        "title": "跨年杂谈"
+      },
+      {
+        "date": "2027-01-01 20:00+08:00",
+        "type": "watch",
+        "title": "视频回"
+      },
+      {
+        "date": "2027-01-01 23:00+08:00",
+        "type": "noodles",
+        "title": "煮面"
+      },
+      {
+        "date": "2027-01-02 20:00+08:00",
+        "type": "game",
+        "title": "雀魂"
+      },
+      {
+        "date": "2027-01-03 20:00+08:00",
+        "type": "game",
+        "title": "瓦水友"
       }
     ]
   },
