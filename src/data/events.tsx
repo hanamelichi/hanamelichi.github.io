@@ -22,9 +22,10 @@ export const events: WeekItem[] = [
     "week": 53,
     "events": [
       {
-        "date": "2026-12-28 20:00+08:00",
+        "date": "2026-12-28 19:59+08:00",
         "type": "prayer",
-        "title": "-祷告回-"
+        "title": "-祷告回-",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=31"
       },
       {
         "date": "2026-12-29 20:00+08:00",
