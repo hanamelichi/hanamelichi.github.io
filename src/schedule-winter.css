@@ -187,7 +187,11 @@
   background: #245a84;
   border-radius: 50%;
 }
-.winter-schedule .current-day { background: rgba(169, 211, 235, .25); }
+.winter-schedule .current-day {
+  /* Use an outline instead of a tinted day fill so category chips remain distinct. */
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(36, 90, 132, .48);
+}
 .winter-schedule .event-chip {
   --event-color: #324c60;
   --event-bg: #e6edf2;
@@ -338,8 +342,10 @@ section.winter-popover a:focus-visible { outline: 2px solid #245a84; outline-off
   background: rgba(5, 19, 36, .16);
 }
 .winter-schedule.is-night .day-cell:hover { background: rgba(169, 222, 255, .065); }
-.winter-schedule.is-night .current-day { background: rgba(78, 196, 224, .12); }
-.winter-schedule.is-night .current-day:hover { background: rgba(78, 196, 224, .18); }
+.winter-schedule.is-night .current-day {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(159, 231, 244, .48);
+}
 .winter-schedule.is-night .week-number,
 .winter-schedule.is-night .outside-month .day-number:not(.today-number),
 .winter-schedule.is-night .search-box input::placeholder,
