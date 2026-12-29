@@ -181,8 +181,8 @@
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.winter-schedule .outside-month .day-number { color: #4c6577; }
-.winter-schedule .today-number {
+.winter-schedule .outside-month .day-number:not(.today-number) { color: #4c6577; }
+.winter-schedule .day-number.today-number {
   color: #fff;
   background: #245a84;
   border-radius: 50%;
@@ -341,7 +341,7 @@ section.winter-popover a:focus-visible { outline: 2px solid #245a84; outline-off
 .winter-schedule.is-night .current-day { background: rgba(78, 196, 224, .12); }
 .winter-schedule.is-night .current-day:hover { background: rgba(78, 196, 224, .18); }
 .winter-schedule.is-night .week-number,
-.winter-schedule.is-night .outside-month .day-number,
+.winter-schedule.is-night .outside-month .day-number:not(.today-number),
 .winter-schedule.is-night .search-box input::placeholder,
 .winter-schedule.is-night .event-count { color: var(--muted); }
 .winter-schedule.is-night .day-number.today-number {
