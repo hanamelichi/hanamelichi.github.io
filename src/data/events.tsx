@@ -34,9 +34,9 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=32"
       },
       {
-        "date": "2026-12-30 20:00+08:00",
+        "date": "2026-12-30 19:50+08:00",
         "type": "game",
-        "title": "stuck on me"
+        "title": "【团建】一起来猜词~"
       },
       {
         "date": "2026-12-31 20:00+08:00",
