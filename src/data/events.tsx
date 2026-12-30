@@ -3604,5 +3604,59 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV12bGf6rE3D/?p=8&t=12037"
       }
     ]
+  },
+  {
+    "year": 2025,
+    "week": 52,
+    "events": [
+      {
+        "date": "2025-12-22 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告回",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=26"
+      },
+      {
+        "date": "2025-12-23 20:02+08:00",
+        "type": "chat",
+        "title": "杂谈",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=27"
+      },
+      {
+        "date": "2025-12-24 20:00+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=28"
+      },
+      {
+        "date": "2025-12-25 20:00+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=29"
+      },
+      {
+        "date": "2025-12-26 20:01+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=30"
+      },
+      {
+        "date": "2025-12-27 00:03+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=31"
+      },
+      {
+        "date": "2025-12-27 20:00+08:00",
+        "type": "game",
+        "title": "雀魂回：治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=32"
+      },
+      {
+        "date": "2025-12-28 20:02+08:00",
+        "type": "chat",
+        "title": "(雀魂)治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=33"
+      }
+    ]
   }
 ]
