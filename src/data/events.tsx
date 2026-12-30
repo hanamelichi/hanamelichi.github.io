@@ -3539,6 +3539,17 @@ export const events: WeekItem[] = [
     "week": 1,
     "events": [
       {
+        "date": "2025-12-29 20:00+08:00",
+        "type": "prayer",
+        "title": "祷告忏悔回！",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=34"
+      },
+      {
+        "date": "2025-12-30 20:00+08:00",
+        "type": "rest",
+        "title": "准备跨年活动"
+      },
+      {
         "date": "2025-12-31 20:15+08:00",
         "type": "special",
         "title": "跨年新衣出道回",
