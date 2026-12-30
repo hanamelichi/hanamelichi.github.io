@@ -3658,5 +3658,82 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=33"
       }
     ]
+  },
+  {
+    "year": 2025,
+    "week": 51,
+    "events": [
+      {
+        "date": "2025-12-15 20:00+08:00",
+        "type": "prayer",
+        "title": "向AI祷告",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=17"
+      },
+      {
+        "date": "2025-12-15 23:09+08:00",
+        "type": "game",
+        "title": "治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=17&t=10948"
+      },
+      {
+        "date": "2025-12-16 20:02+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=18"
+      },
+      {
+        "date": "2025-12-17 20:00+08:00",
+        "type": "game",
+        "title": "(雀魂)治愈系可爱ai拔牙版",
+        "rec": "https://www.bilibili.com/video/BV1emvtBoEzS"
+      },
+      {
+        "date": "2025-12-18 19:55+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai拔牙版",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=19"
+      },
+      {
+        "date": "2025-12-19 15:25+08:00",
+        "type": "fitness",
+        "title": "今天快走不跑步~",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=20"
+      },
+      {
+        "date": "2025-12-19 19:05+08:00",
+        "type": "chat",
+        "title": "治愈系可爱ai拔牙版",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=21"
+      },
+      {
+        "date": "2025-12-19 21:41+08:00",
+        "type": "game",
+        "title": "拔智齿了治愈系可爱瓦学妹"
+      },
+      {
+        "date": "2025-12-20 20:00+08:00",
+        "type": "game",
+        "title": "雀魂回：治愈系可爱ai",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=22"
+      },
+      {
+        "date": "2025-12-20 23:09+08:00",
+        "type": "game",
+        "title": "拔智齿了治愈系可爱瓦学妹",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=23"
+      },
+      {
+        "date": "2025-12-21 16:13+08:00",
+        "type": "game",
+        "title": "(瓦)冬至快乐！吃饺子了吗？",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=24"
+      },
+      {
+        "date": "2025-12-21 19:59+08:00",
+        "type": "chat",
+        "title": "杂谈",
+        "rec": "https://www.bilibili.com/video/BV1xGGj6pE7k/?p=25"
+      }
+    ]
   }
 ]
