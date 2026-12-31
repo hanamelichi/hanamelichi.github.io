@@ -36,7 +36,8 @@ export const events: WeekItem[] = [
       {
         "date": "2026-12-30 19:50+08:00",
         "type": "game",
-        "title": "【团建】一起来猜词~"
+        "title": "【团建】一起来猜词~",
+        "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=33"
       },
       {
         "date": "2026-12-31 20:00+08:00",
