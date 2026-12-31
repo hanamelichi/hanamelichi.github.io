@@ -308,7 +308,8 @@ const dynamicLink = computed(() => {
             <div v-for="(day, column) in week.days" :key="day.key" class="day-cell" :class="{ 'outside-month': !day.inMonth, 'current-day': day.key === todayKey }">
               <div class="date-line">
                 <span v-if="column === 0" class="week-number">{{ week.number }}</span>
-                <span class="day-number" :class="{ 'today-number': day.key === todayKey }">{{ day.day === 1 ? `${day.month}月1日` : day.day }}</span>
+                <span v-if="day.day === 1 && day.key === todayKey" class="today-month">{{ day.month }}月</span>
+                <span class="day-number" :class="{ 'today-number': day.key === todayKey }">{{ day.day === 1 && day.key !== todayKey ? `${day.month}月1日` : day.day }}</span>
               </div>
               <button v-for="event in day.items" :key="event.date + event.title" class="event-chip" :class="[`type-${event.type}`, { cancelled: event.cancelled }]" :title="label(event) + (event.title && event.title !== label(event) ? ' · ' + event.title : '') + (missingReplay(event) ? ' · 暂无录播' : '')" :aria-expanded="selected === event" aria-haspopup="dialog" @click="openDetail(event, $event)">
                 <span class="event-kind">{{ label(event) }}</span>

@@ -182,7 +182,17 @@
   font-variant-numeric: tabular-nums;
 }
 .winter-schedule .outside-month .day-number:not(.today-number) { color: #4c6577; }
+.winter-schedule .today-month {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .winter-schedule .day-number.today-number {
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  padding: 0;
   color: #fff;
   background: #245a84;
   border-radius: 50%;
