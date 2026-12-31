@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { PhArrowLeft, PhArrowSquareOut, PhCalendarDots, PhCheckCircle, PhCloudArrowUp, PhCloudCheck, PhFolderOpen, PhMagnifyingGlass, PhNotePencil, PhPlus, PhWarningCircle } from '@phosphor-icons/vue'
+import { mergeBackup } from './mergeBackup'
 import PublishReview from './PublishReview.vue'
 import { scheduleChanges } from './editorChanges'
 import { events } from './data/events'
@@ -137,6 +138,11 @@ function confirmPublish() {
   const reviewed = preview.value
   if (!reviewed || !reviewed.changes.length || !account.value || onlineBusy.value) return
   return onlineAction(async () => {
+    const removed = reviewed.changes.filter(change => change.kind === 'removed').length
+    if (removed && window.prompt('本次发布会删除 ' + removed + ' 条线上日程。请输入删除条数确认，取消可返回预览。')?.trim() !== String(removed)) {
+      onlineError.value = '未确认删除，未提交任何改动。'
+      return
+    }
     const result = await api('/api/events', 'PUT', { events: reviewed.draft, sha: reviewed.sha })
     if (typeof result.sha !== 'string' || !/^[a-f0-9]{40}$/.test(result.sha)) throw Error('未取得新版本号，请先备份草稿，再核对线上日程。')
     onlineBase.value = result.sha
@@ -281,8 +287,22 @@ async function importFile(ev: Event) {
     }
     const imported=validate(value)
     if (onlineBusy.value || preview.value) throw Error('正在处理发布或读取请求，请稍后重新导入。')
-    if (!window.confirm('导入将替换当前草稿，是否继续？')) return
-    weeks.value=clone(imported); movedFrom.value = {}; reset(); notice.value='导入成功，共 '+count.value+' 条日程。'
+    if (formDirty.value) throw Error('请先保存或取消当前表单的修改，再导入备份。')
+    if (onlineBase.value) {
+      const { weeks: merged, added, skipped } = mergeBackup(weeks.value, imported)
+      const summary = '新增 ' + added + ' 条，跳过已有或重复时段 ' + skipped + ' 条。'
+      if (!added) { notice.value = summary + '当前草稿未变更。'; return }
+      if (!window.confirm(summary + '同一时段保留当前草稿，已有周的动态 ID 不变。请在发布前核对改期或曾删除的日程。是否合并？')) return
+      weeks.value = merged
+      reset()
+      notice.value = '已合并到本机草稿。' + summary
+    } else {
+      if (!window.confirm('离线导入将替换本机草稿，不能直接发布。如需合并，请先读取最新线上日程再导入。是否继续？')) return
+      weeks.value = clone(imported)
+      movedFrom.value = {}
+      reset()
+      notice.value = '已离线导入 ' + count.value + ' 条日程。'
+    }
   } catch(e) { error.value=e instanceof Error ? e.message : '导入失败。' }
   finally { input.value='' }
 }
@@ -357,7 +377,7 @@ async function importFile(ev: Event) {
         <summary><PhFolderOpen /> 草稿备份与文件工具 <span>导入、导出与手动上传</span></summary>
         <p class="description">需要离线备份、恢复网站数据或手动上传时，使用下方工具。请只上传你有权发布的数据。</p>
         <div class="actions">
-          <label class="button file-button">导入 TSX / JSON<input type="file" accept=".tsx,.ts,.json" @change="importFile"></label>
+          <label class="button file-button">{{ onlineBase ? '合并备份（只新增）' : '离线导入 TSX / JSON' }}<input type="file" accept=".tsx,.ts,.json" @change="importFile"></label>
           <button @click="download('tsx')">下载 events.tsx</button>
           <button @click="download('json')">导出 JSON</button>
           <button @click="copySource">复制源码</button>
