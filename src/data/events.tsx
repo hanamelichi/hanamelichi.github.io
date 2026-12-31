@@ -40,9 +40,9 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=33"
       },
       {
-        "date": "2026-12-31 20:00+08:00",
+        "date": "2026-12-31 19:59+08:00",
         "type": "special",
-        "title": "跨年杂谈",
+        "title": "一起跨年吧！",
         "rec": "https://www.bilibili.com/video/BV1Fzkqz8EUQ/?p=32"
       },
       {
