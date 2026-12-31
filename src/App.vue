@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { events, type EventItem } from './data/events'
 import { eventTypeMap } from './data/maps'
+import { parseMonthHash, formatMonthHash } from './monthLink'
 
 type CalendarDay = { key: string; day: number; month: number; inMonth: boolean; items: EventItem[] }
 const zone = 'Asia/Shanghai'
@@ -46,7 +47,7 @@ function currentMonth() {
   const [year, monthNumber] = todayKey.value.split('-').map(Number)
   return new Date(Date.UTC(year, monthNumber - 1, 1))
 }
-const month = ref(currentMonth())
+const month = ref(parseMonthHash(window.location.hash) ?? currentMonth())
 
 // Beijing's offset is a whole number of hours. Re-align after sleep and page restores.
 const hourMs = 60 * 60 * 1000
@@ -143,6 +144,8 @@ onMounted(() => {
   document.addEventListener('keydown', onEscape)
   window.addEventListener('scroll', onDetailScroll, true)
   window.addEventListener('resize', onDetailResize)
+  window.addEventListener('hashchange', syncMonthFromLink)
+  window.addEventListener('popstate', syncMonthFromLink)
 })
 onUnmounted(() => {
   mascotMedia?.removeEventListener('change', syncMascot)
@@ -156,6 +159,8 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onEscape)
   window.removeEventListener('scroll', onDetailScroll, true)
   window.removeEventListener('resize', onDetailResize)
+  window.removeEventListener('hashchange', syncMonthFromLink)
+  window.removeEventListener('popstate', syncMonthFromLink)
 })
 function detailDate(event: EventItem) {
   const date = new Date(event.date.slice(0, 10) + 'T00:00:00Z')
@@ -189,11 +194,23 @@ const byDay = computed(() => {
   return map
 })
 const monthTitle = computed(() => `${month.value.getUTCFullYear()}年${month.value.getUTCMonth() + 1}月`)
-function shiftMonth(n: number) {
-  closeDetail()
-  month.value = new Date(Date.UTC(month.value.getUTCFullYear(), month.value.getUTCMonth() + n, 1))
+function syncMonthFromLink() {
+  const target = parseMonthHash(window.location.hash) ?? currentMonth()
+  if (target.getTime() !== month.value.getTime()) {
+    closeDetail()
+    month.value = target
+  }
 }
-function goToday() { closeDetail(); month.value = currentMonth() }
+function navigateMonth(target: Date) {
+  closeDetail()
+  month.value = target
+  const hash = formatMonthHash(target)
+  if (window.location.hash !== hash) window.history.pushState(window.history.state, '', hash)
+}
+function shiftMonth(n: number) {
+  navigateMonth(new Date(Date.UTC(month.value.getUTCFullYear(), month.value.getUTCMonth() + n, 1)))
+}
+function goToday() { navigateMonth(currentMonth()) }
 function isoWeek(date: Date) {
   const d = new Date(date)
   d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))
