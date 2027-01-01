@@ -51,9 +51,9 @@ export const events: WeekItem[] = [
         "title": "元旦一起看视频~"
       },
       {
-        "date": "2027-01-01 23:00+08:00",
+        "date": "2027-01-01 23:04+08:00",
         "type": "noodles",
-        "title": "煮面"
+        "title": "【3dio】新年第一煮"
       },
       {
         "date": "2027-01-02 20:00+08:00",
