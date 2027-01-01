@@ -46,9 +46,9 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1fE2bz1ESR/"
       },
       {
-        "date": "2027-01-01 20:00+08:00",
+        "date": "2027-01-01 19:59+08:00",
         "type": "watch",
-        "title": "视频回"
+        "title": "元旦一起看视频~"
       },
       {
         "date": "2027-01-01 23:00+08:00",
