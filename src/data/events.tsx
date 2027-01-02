@@ -58,9 +58,9 @@ export const events: WeekItem[] = [
         "rec": "https://www.bilibili.com/video/BV1Sg2vzjEqf/?p=2"
       },
       {
-        "date": "2027-01-02 20:00+08:00",
+        "date": "2027-01-02 20:30+08:00",
         "type": "game",
-        "title": "雀魂"
+        "title": "【雀魂】吃四就汪汪汪"
       },
       {
         "date": "2027-01-03 20:00+08:00",
